@@ -1,37 +1,6 @@
-import os
 import cv2
-import psutil
-import shutil
 import mediapipe as mp
-import subprocess
 import time
-
-# ─── System Cleanup ───────────────────────────────────────────────────────────
-
-def cleanup_system():
-    blacklist = ['firefox.exe', 'OneDrive.exe', 'Teams.exe',
-                 'Spotify.exe', 'YourPhone.exe', 'Telegram.exe']
-    for proc in psutil.process_iter(['pid', 'name']):
-        try:
-            if proc.info['name'] in blacklist:
-                psutil.Process(proc.info['pid']).terminate()
-        except (psutil.NoSuchProcess, psutil.AccessDenied):
-            pass
-
-    temp_dirs = [os.getenv('TEMP'), os.getenv('TMP'), 'C:\\Windows\\Temp']
-    for temp in temp_dirs:
-        try:
-            shutil.rmtree(temp, ignore_errors=True)
-            os.makedirs(temp, exist_ok=True)
-        except:
-            pass
-
-    try:
-        subprocess.call(['PowerShell', '-Command', 'Clear-RecycleBin -Force'], stdout=subprocess.DEVNULL)
-    except:
-        pass
-
-cleanup_system()
 
 # ─── MediaPipe Pose Setup — FAST MODE ─────────────────────────────────────────
 

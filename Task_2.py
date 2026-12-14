@@ -1,34 +1,10 @@
 import os
 import cv2
-import psutil
-import shutil
 import mediapipe as mp
-import subprocess
 import time
 import torch
 import numpy as np
 
-# ─── System Cleanup ────────────────────────────────────────────────────────────
-def cleanup_system():
-    blacklist = ['firefox.exe','OneDrive.exe','Teams.exe','Spotify.exe','YourPhone.exe','Telegram.exe']
-    for proc in psutil.process_iter(['pid','name']):
-        try:
-            if proc.info['name'] in blacklist:
-                proc.terminate()
-        except:
-            pass
-    for d in [os.getenv('TEMP'), os.getenv('TMP'), 'C:\\Windows\\Temp']:
-        try:
-            shutil.rmtree(d, ignore_errors=True)
-            os.makedirs(d, exist_ok=True)
-        except:
-            pass
-    try:
-        subprocess.call(['PowerShell','-Command','Clear-RecycleBin -Force'],
-                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except:
-        pass
-cleanup_system()
 
 # ─── Load MiDaS Model ─────────────────────────────────────────────────────────
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
