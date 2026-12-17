@@ -17,4 +17,3 @@ jobs:
           languages: python
           queries: security-and-quality
       - uses: github/codeql-action/analyze@v4
-

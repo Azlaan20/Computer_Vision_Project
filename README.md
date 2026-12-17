@@ -6,7 +6,7 @@ NUST College of E&ME computer vision coursework (2025), Azlaan Ranjha and Adnan 
 
 ## Reproduce the CPU benchmark
 
-Use a fresh Python 3.11 virtual environment from this directory. Install the system OpenGL runtime on minimal Linux machines.
+Use a fresh Python 3.11 virtual environment from this directory. Install the system OpenGL runtime (Ubuntu packages libegl1 libgles2 libgl1) on minimal Linux machines.
 
 ```sh
 python -m pip install -U pip setuptools
