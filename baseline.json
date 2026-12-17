@@ -1,0 +1,36 @@
+{
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "device": "cpu",
+  "python": "3.11.5",
+  "versions": [
+    "1.4.0",
+    "1.32.0",
+    "4.11.0",
+    "2.4.6"
+  ],
+  "models": {
+    "pose.task": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    "small.onnx": "2d8c6cb8f415229daf1eb041024208e2608c9f98e17c81cc7c6ecb449c56fd58"
+  },
+  "source_fps": 15.0,
+  "initialization_s": 0.8857670000002145,
+  "warmup": 5,
+  "processed": 30,
+  "measured": 25,
+  "detected": 10,
+  "missing": 0,
+  "inference_ms": {
+    "mean": 75.94643599997653,
+    "median": 74.88020000027973,
+    "p95": 100.23988000020833,
+    "p99": 117.66851200007291
+  },
+  "pipeline_ms": {
+    "mean": 145.10951599997497,
+    "median": 140.20209999989675,
+    "p95": 189.5580599998538,
+    "p99": 198.92884399992906
+  },
+  "fps": 6.891346808710826
+}
