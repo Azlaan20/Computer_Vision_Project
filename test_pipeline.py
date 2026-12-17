@@ -74,8 +74,13 @@ def test_cleanup(monkeypatch, opened):
             set=lambda *_: None,
         ),
     )
-    with pytest.raises(OSError), p.capture(0):
-        raise OSError("read")
+
+    def read_frame():
+        with p.capture(0):
+            raise OSError("read")
+
+    with pytest.raises(OSError, match="read" if opened else "Cannot open"):
+        read_frame()
     assert closed == [True]
 
 
