@@ -1,0 +1,529 @@
+{
+ "split": "heldout",
+ "config": "default.json",
+ "classes": [
+  "one finger",
+  "two fingers",
+  "open hand",
+  "fist",
+  "other"
+ ],
+ "cases": {
+  "clean": {
+   "photos": 1859,
+   "people": 1129,
+   "confusion": [
+    [
+     213,
+     6,
+     13,
+     10,
+     22
+    ],
+    [
+     4,
+     233,
+     15,
+     2,
+     16
+    ],
+    [
+     3,
+     1,
+     502,
+     5,
+     21
+    ],
+    [
+     6,
+     0,
+     13,
+     231,
+     26
+    ],
+    [
+     7,
+     4,
+     54,
+     9,
+     443
+    ]
+   ],
+   "classes": {
+    "one finger": {
+     "precision": 0.9141630901287554,
+     "recall": 0.8068181818181818,
+     "f1": 0.8571428571428571,
+     "photos": 264
+    },
+    "two fingers": {
+     "precision": 0.9549180327868853,
+     "recall": 0.8629629629629629,
+     "f1": 0.9066147859922179,
+     "photos": 270
+    },
+    "open hand": {
+     "precision": 0.8408710217755444,
+     "recall": 0.943609022556391,
+     "f1": 0.8892825509300266,
+     "photos": 532
+    },
+    "fist": {
+     "precision": 0.8988326848249028,
+     "recall": 0.8369565217391305,
+     "f1": 0.8667917448405253,
+     "photos": 276
+    },
+    "other": {
+     "precision": 0.8390151515151515,
+     "recall": 0.8568665377176016,
+     "f1": 0.8478468899521531,
+     "photos": 517
+    }
+   },
+   "macro_f1": 0.8735357657715561,
+   "accuracy": 0.8725121032813341,
+   "macro_f1_interval95": [
+    0.8568225363933107,
+    0.8888806875570702
+   ],
+   "no_hand": 0.043219076005961254,
+   "unknown": 0.020119225037257823,
+   "other_hand": 0.07423345884884347,
+   "by_photo_class": {
+    "one": {
+     "one finger": 213,
+     "two fingers": 6,
+     "open hand": 13,
+     "fist": 10,
+     "unknown": 9,
+     "none": 13
+    },
+    "peace": {
+     "one finger": 4,
+     "two fingers": 233,
+     "open hand": 15,
+     "fist": 2,
+     "unknown": 5,
+     "none": 11
+    },
+    "palm": {
+     "one finger": 2,
+     "two fingers": 0,
+     "open hand": 255,
+     "fist": 2,
+     "unknown": 5,
+     "none": 6
+    },
+    "stop": {
+     "one finger": 1,
+     "two fingers": 1,
+     "open hand": 247,
+     "fist": 3,
+     "unknown": 3,
+     "none": 7
+    },
+    "fist": {
+     "one finger": 6,
+     "two fingers": 0,
+     "open hand": 13,
+     "fist": 231,
+     "unknown": 5,
+     "none": 21
+    },
+    "ok": {
+     "one finger": 0,
+     "two fingers": 0,
+     "open hand": 18,
+     "fist": 0,
+     "unknown": 104,
+     "none": 4
+    },
+    "rock": {
+     "one finger": 4,
+     "two fingers": 1,
+     "open hand": 4,
+     "fist": 1,
+     "unknown": 113,
+     "none": 10
+    },
+    "three": {
+     "one finger": 0,
+     "two fingers": 3,
+     "open hand": 18,
+     "fist": 2,
+     "unknown": 97,
+     "none": 5
+    },
+    "call": {
+     "one finger": 3,
+     "two fingers": 0,
+     "open hand": 14,
+     "fist": 6,
+     "unknown": 100,
+     "none": 10
+    },
+    "like": {
+     "one finger": 2,
+     "two fingers": 0,
+     "open hand": 5,
+     "fist": 50,
+     "unknown": 4,
+     "none": 4
+    },
+    "four": {
+     "one finger": 0,
+     "two fingers": 0,
+     "open hand": 60,
+     "fist": 0,
+     "unknown": 4,
+     "none": 3
+    }
+   }
+  },
+  "dark": {
+   "photos": 1859,
+   "people": 1129,
+   "confusion": [
+    [
+     135,
+     3,
+     16,
+     13,
+     97
+    ],
+    [
+     14,
+     146,
+     16,
+     1,
+     93
+    ],
+    [
+     2,
+     1,
+     390,
+     3,
+     136
+    ],
+    [
+     2,
+     1,
+     12,
+     155,
+     106
+    ],
+    [
+     5,
+     8,
+     62,
+     9,
+     433
+    ]
+   ],
+   "classes": {
+    "one finger": {
+     "precision": 0.8544303797468354,
+     "recall": 0.5113636363636364,
+     "f1": 0.6398104265402843,
+     "photos": 264
+    },
+    "two fingers": {
+     "precision": 0.9182389937106918,
+     "recall": 0.5407407407407407,
+     "f1": 0.6806526806526807,
+     "photos": 270
+    },
+    "open hand": {
+     "precision": 0.7862903225806451,
+     "recall": 0.7330827067669173,
+     "f1": 0.7587548638132295,
+     "photos": 532
+    },
+    "fist": {
+     "precision": 0.856353591160221,
+     "recall": 0.5615942028985508,
+     "f1": 0.6783369803063457,
+     "photos": 276
+    },
+    "other": {
+     "precision": 0.500578034682081,
+     "recall": 0.8375241779497099,
+     "f1": 0.6266280752532561,
+     "photos": 517
+    }
+   },
+   "macro_f1": 0.6768366053131593,
+   "accuracy": 0.6772458310919849,
+   "macro_f1_interval95": [
+    0.6509359501587461,
+    0.701948574931422
+   ],
+   "no_hand": 0.30998509687034276,
+   "unknown": 0.011922503725782414,
+   "other_hand": 0.05970952124798279,
+   "by_photo_class": {
+    "one": {
+     "one finger": 135,
+     "two fingers": 3,
+     "open hand": 16,
+     "fist": 13,
+     "unknown": 4,
+     "none": 93
+    },
+    "peace": {
+     "one finger": 14,
+     "two fingers": 146,
+     "open hand": 16,
+     "fist": 1,
+     "unknown": 5,
+     "none": 88
+    },
+    "palm": {
+     "one finger": 1,
+     "two fingers": 1,
+     "open hand": 208,
+     "fist": 2,
+     "unknown": 3,
+     "none": 55
+    },
+    "stop": {
+     "one finger": 1,
+     "two fingers": 0,
+     "open hand": 182,
+     "fist": 1,
+     "unknown": 3,
+     "none": 75
+    },
+    "fist": {
+     "one finger": 2,
+     "two fingers": 1,
+     "open hand": 12,
+     "fist": 155,
+     "unknown": 1,
+     "none": 105
+    },
+    "ok": {
+     "one finger": 0,
+     "two fingers": 0,
+     "open hand": 16,
+     "fist": 0,
+     "unknown": 77,
+     "none": 33
+    },
+    "rock": {
+     "one finger": 5,
+     "two fingers": 0,
+     "open hand": 6,
+     "fist": 2,
+     "unknown": 62,
+     "none": 58
+    },
+    "three": {
+     "one finger": 0,
+     "two fingers": 7,
+     "open hand": 24,
+     "fist": 0,
+     "unknown": 51,
+     "none": 43
+    },
+    "call": {
+     "one finger": 0,
+     "two fingers": 1,
+     "open hand": 16,
+     "fist": 7,
+     "unknown": 50,
+     "none": 59
+    },
+    "like": {
+     "one finger": 0,
+     "two fingers": 0,
+     "open hand": 7,
+     "fist": 28,
+     "unknown": 2,
+     "none": 28
+    },
+    "four": {
+     "one finger": 0,
+     "two fingers": 1,
+     "open hand": 47,
+     "fist": 0,
+     "unknown": 0,
+     "none": 19
+    }
+   }
+  },
+  "covered": {
+   "photos": 1859,
+   "people": 1129,
+   "confusion": [
+    [
+     142,
+     6,
+     30,
+     14,
+     72
+    ],
+    [
+     5,
+     175,
+     25,
+     7,
+     58
+    ],
+    [
+     7,
+     0,
+     455,
+     8,
+     62
+    ],
+    [
+     5,
+     5,
+     17,
+     188,
+     61
+    ],
+    [
+     16,
+     4,
+     128,
+     57,
+     312
+    ]
+   ],
+   "classes": {
+    "one finger": {
+     "precision": 0.8114285714285714,
+     "recall": 0.5378787878787878,
+     "f1": 0.6469248291571754,
+     "photos": 264
+    },
+    "two fingers": {
+     "precision": 0.9210526315789473,
+     "recall": 0.6481481481481481,
+     "f1": 0.7608695652173914,
+     "photos": 270
+    },
+    "open hand": {
+     "precision": 0.6946564885496184,
+     "recall": 0.8552631578947368,
+     "f1": 0.7666385846672283,
+     "photos": 532
+    },
+    "fist": {
+     "precision": 0.6861313868613139,
+     "recall": 0.6811594202898551,
+     "f1": 0.6836363636363636,
+     "photos": 276
+    },
+    "other": {
+     "precision": 0.552212389380531,
+     "recall": 0.6034816247582205,
+     "f1": 0.5767097966728281,
+     "photos": 517
+    }
+   },
+   "macro_f1": 0.6869558278701973,
+   "accuracy": 0.684238838084992,
+   "macro_f1_interval95": [
+    0.6652091879574713,
+    0.7083418046908095
+   ],
+   "no_hand": 0.1512667660208644,
+   "unknown": 0.037257824143070044,
+   "other_hand": 0.12641204948897256,
+   "by_photo_class": {
+    "one": {
+     "one finger": 142,
+     "two fingers": 6,
+     "open hand": 30,
+     "fist": 14,
+     "unknown": 13,
+     "none": 59
+    },
+    "peace": {
+     "one finger": 5,
+     "two fingers": 175,
+     "open hand": 25,
+     "fist": 7,
+     "unknown": 10,
+     "none": 48
+    },
+    "palm": {
+     "one finger": 4,
+     "two fingers": 0,
+     "open hand": 227,
+     "fist": 4,
+     "unknown": 6,
+     "none": 29
+    },
+    "stop": {
+     "one finger": 3,
+     "two fingers": 0,
+     "open hand": 228,
+     "fist": 4,
+     "unknown": 7,
+     "none": 20
+    },
+    "fist": {
+     "one finger": 5,
+     "two fingers": 5,
+     "open hand": 17,
+     "fist": 188,
+     "unknown": 14,
+     "none": 47
+    },
+    "ok": {
+     "one finger": 0,
+     "two fingers": 0,
+     "open hand": 51,
+     "fist": 0,
+     "unknown": 61,
+     "none": 14
+    },
+    "rock": {
+     "one finger": 9,
+     "two fingers": 1,
+     "open hand": 12,
+     "fist": 5,
+     "unknown": 81,
+     "none": 25
+    },
+    "three": {
+     "one finger": 0,
+     "two fingers": 1,
+     "open hand": 37,
+     "fist": 3,
+     "unknown": 70,
+     "none": 14
+    },
+    "call": {
+     "one finger": 7,
+     "two fingers": 2,
+     "open hand": 28,
+     "fist": 49,
+     "unknown": 13,
+     "none": 34
+    },
+    "like": {
+     "one finger": 4,
+     "two fingers": 0,
+     "open hand": 16,
+     "fist": 18,
+     "unknown": 9,
+     "none": 18
+    },
+    "four": {
+     "one finger": 0,
+     "two fingers": 0,
+     "open hand": 56,
+     "fist": 0,
+     "unknown": 2,
+     "none": 9
+    }
+   }
+  }
+ }
+}

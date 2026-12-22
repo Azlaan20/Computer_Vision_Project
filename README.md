@@ -1,39 +1,89 @@
-# Real-Time Pose Estimation and Gesture Recognition
+# Hand gestures from a camera image
 
-NUST College of E&ME computer vision coursework (2025), Azlaan Ranjha and Adnan Sami. The [report](Project_Report.pdf), [assignment](Project%20Statement.pdf) and original screenshots document the classroom system. The current validation edition keeps the webcam demonstrations and separates computation from display.
+[![CI](https://github.com/Azlaan20/Computer_Vision_Project/actions/workflows/python-app.yml/badge.svg)](https://github.com/Azlaan20/Computer_Vision_Project/actions/workflows/python-app.yml)
 
-![Original pose and relative depth display](pose_all_limbs.jpg)
+A small vision chain in Python: webcam or video → hand landmarks → gesture with a confidence → temporal step against flicker, plus relative depth and feature matching. It runs on the CPU and also without a camera. The gestures were tested on 1,859 photos of 1,129 people whom the program had never seen.
 
-## Reproduce the CPU benchmark
+**[Open the replay in the browser](https://azlaan20.github.io/Computer_Vision_Project/)** (calculated in advance, no camera needed) · [Evaluation](docs/EVALUATION.md) · [Method](docs/METHODOLOGY.md)
 
-Use a fresh Python 3.11 virtual environment from this directory. Install the system OpenGL runtime (Ubuntu packages libegl1 libgles2 libgl1) on minimal Linux machines.
+<p align="center"><img src="docs/replay.webp" width="760" alt="Hand landmarks with one straight finger, and bars comparing truth, single frames and stabilised output"></p>
 
-```sh
-python -m pip install -U pip setuptools
-python -m pip install -r requirements.txt pytest ruff==0.17.8 pip-audit
-python -m pip check
-pip-audit
-ruff check
-ruff format --check
-python fetch_models.py
-python -m pytest -q
-python benchmark.py --fixture --input results/smoke.avi --device cpu --output results/cpu.json
+*A real photo with simulated movement. Landmarks from HaGRID photos, CC BY-SA 4.0.*
+
+> **Two parts.** The coursework of 2025 (body pose, relative depth, SIFT) by **Azlaan Ranjha and Adnan Sami** is described in [COURSEWORK_2025.md](docs/COURSEWORK_2025.md). The hand gesture chain in `perception/` and its evaluation were added in December 2026.
+
+## Results
+
+Code, settings and ten limits were [fixed before the test](docs/PROTOCOL.md). Every held-out set was scored once.
+
+| Held-out test | First settings | **Final settings** | Limit |
+|---|---|---|---|
+| Clean photos, macro F1 of five classes | 0.78 | **0.87** (0.86 to 0.89) | 0.80 |
+| Dark photos (simulated) | 0.31 | **0.68** | 0.55 |
+| Hand partly covered (simulated) | 0.54 | **0.69** | 0.58 |
+
+| Simulated clips with disturbances | Single frame | **Temporal step** |
+|---|---|---|
+| Right frames | 0.68 | **0.80** |
+| Changes of the output per minute | 125 | **18** |
+| Median delay | **67 ms** | 167 ms |
+
+| Time per frame on a laptop CPU, 640 × 480 | Median | 95 % below | Images per second |
+|---|---|---|---|
+| Gestures only | 16 ms | 20 ms | 61 |
+| With depth and feature matching | 30 ms | 75 ms (limit 100 ms) | 27 |
+
+These times include reading and drawing the image, but not the camera and the display. This is no real-time guarantee.
+
+**One in seven photos of other gestures triggers one of the four gestures.** In the dark, about a third of the hands is not found. All errors: [evaluation](docs/EVALUATION.md#4-errors).
+
+## Try it
+
+Python 3.11 or 3.12:
+
+```
+git clone https://github.com/Azlaan20/Computer_Vision_Project
+cd Computer_Vision_Project
+pip install -r requirements-lock.txt && pip install --no-deps -e .
+python -m perception.download                       # two models, 74 MB, checked by SHA-256
+python -m perception --camera 0                     # webcam, q ends it
+python -m perception --video clip.avi --out run.jsonl --save drawn.mp4
 ```
 
-Only setup requires network access. To repeat, omit --fixture and choose a new output file. Substitute a local video with valid FPS for the AVI to test a recording. CI retains JSON for 14 days. For CUDA depth inference use a separate environment with the matching onnxruntime-gpu wheel instead of onnxruntime and compatible NVIDIA drivers, then select --device cuda. Pose remains on CPU. GPU performance is unverified.
+On Linux the packages `libegl1 libgles2 libgl1` are needed. The webcam picture stays on your computer.
 
-[Local CPU baseline](baseline.json) records platform, processor, Python and versions in MediaPipe, ONNX Runtime, OpenCV, NumPy order. The smoke clip cycles the 640×360 left panels of pose_all_limbs.jpg and pose_gesture_detected.jpg three times with normal, dim, bright, reduced contrast and centre masking variants. These are annotated-screen captures with overlays, assembled into MJPEG at 15 FPS. They provide no reference coordinates or gesture labels and no natural motion. Detection counts measure operational coverage only. No PCK, F1 or general accuracy estimate is justified.
+| Show | Gesture |
+|---|---|
+| index finger up | one finger |
+| index and middle finger | two fingers |
+| all fingers straight | open hand |
+| all fingers bent, thumb does not matter | fist |
 
-The first five frames warm up tracking and kernels. Initialization covers capture and model setup. Inference times both model API calls including internal preprocessing. Pipeline times include decode, preprocessing, inference, resizing, sampling, gesture rules and SIFT, excluding display, file output and playback delays. FPS uses reciprocal mean pipeline time. Missing counts the shortfall against decoder metadata when available. Model errors abort the run. The Windows CPU sample processed 30/30 frames, with visible joints on 10/25 measured frames and 6.89 FPS. Tail percentiles on 25 samples are descriptive only. Historical speed estimates lack a comparable protocol and are retired. For a controlled same-machine run only, --max-p95-ms 300 allows roughly 58% headroom over the recorded 190 ms p95. Shared CI checks completion and detections without a timing gate.
+Every threshold can be changed with a JSON file (`--config`), see [`config.py`](perception/config.py).
 
-## Interactive modes
+## Check it
 
-Run `python Task_1.py` for pose alone or `python Task_2.py` for depth and SIFT. Press q to exit. In full mode use l for low light and o for occlusion, or adjust the sliders. Automatic snapshots go to ignored snapshots/ to protect the report figures. Use an unmirrored frontal camera. Left and right refer to the subject. Thresholds scale with width and assume a similar subject distance. Partial visibility may suppress gestures.
+```
+pytest -q tests                                     # 41 tests, most of them without models
+python evaluation/freeze.py                         # frozen files unchanged
+python evaluation/build_demo.py --check             # recalculates every decision on the demo page
+```
 
-The original PyTorch Hub path executed downloaded Python. The validation edition uses MediaPipe Tasks video mode and a fixed MiDaS v2.1 small ONNX export. RGB is resized to 256 square and channel-normalized. Bicubic resizing restores the relative inverse depth grid before sampling visible in-bounds joints. Image pixels and relative depth do not specify metric 3D positions. SIFT describes generic texture, independent of anatomical landmark quality.
+The complete evaluation is described in the [protocol](docs/PROTOCOL.md).
 
-## Assets and rollback
+## Limitations
 
-[MediaPipe Pose Lite](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) and [MiDaS](https://github.com/isl-org/MiDaS/releases/tag/v2_1) come directly from upstream. See pipeline.py for versioned URLs and SHA-256 pins measured from downloads. Checks detect later changes, not independent signatures. MediaPipe code uses Apache 2.0 and MiDaS code MIT. Separate redistribution rights for weights and the legacy OpenPose prototxt have not been independently established. No weights are bundled. The prototxt is unused archival material. Review upstream terms before redistribution. clean_midas_cache.py now removes only the verified project-local depth file from .weights/. It leaves shared caches alone.
+- Four gestures of one hand, facing the camera. The thumb is ignored. With two hands in the image, the program may take the wrong one.
+- **Movement was tested with simulated clips made from photos, not with real videos.** A suitable public video data set could not be downloaded.
+- Darkness and covering are simulated too.
+- The hand model was made by Google and may have been trained on similar pictures. Only the rules after it are new here.
+- Relative depth has no unit and is not a distance.
+- The computing time leaves out camera and display. It is no real-time claim.
 
-To roll back, revert the validation merge with git revert -m 1 and the merge SHA on a branch. Keep old code isolated from the network and preserve the original figures.
+## Documents and rights
+
+[Method](docs/METHODOLOGY.md) · [Protocol](docs/PROTOCOL.md) · [Evaluation](docs/EVALUATION.md) · [Coursework 2025](docs/COURSEWORK_2025.md) · [Security](SECURITY.md)
+
+**No licence has been chosen yet,** because the coursework has two authors. Please ask before reusing the code. Photos: [HaGRID](https://github.com/hukenovs/hagrid) and its [sample by C. Mills](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p), CC BY-SA 4.0. They are not in this repository. The landmarks in `site/data.json` and the list in `evaluation/photos_manifest.json` come from them and are under the same licence.
+
+Developed with AI-assisted programming tools.
