@@ -25,6 +25,15 @@ function choose(i) {
   draw();
 }
 
+function hand(g, at, box, line, dot) {
+  g.save(); g.beginPath(); g.rect(...box); g.clip();
+  g.strokeStyle = colour("--ink"); g.lineWidth = line;
+  for (const b of BONES) { g.beginPath(); b.forEach((i, n) => (n ? g.lineTo(...at(i)) : g.moveTo(...at(i)))); g.stroke(); }
+  g.fillStyle = colour("--hit");
+  for (let i = 0; i < 21; i++) { g.beginPath(); g.arc(...at(i), dot, 0, 7); g.fill(); }
+  g.restore();
+}
+
 function draw() {
   const k = Math.min(Math.floor(t * data.fps), current.frames.length - 1);
   const [label, confidence, reason] = current.plain[k], [stable, state] = current.stable[k];
@@ -39,21 +48,23 @@ function draw() {
   c.width = W * ratio; c.height = H * ratio;
   g.scale(ratio, ratio);
   g.clearRect(0, 0, W, H);
-  const h = H - 130, w = (h * data.size[0]) / data.size[1], x0 = (W - w) / 2, p = current.frames[k].p;
+  // left: the whole image, right: the hand enlarged
+  const h = H - 130, w = (h * data.size[0]) / data.size[1], gap = 24, side = Math.min(h, W - w - gap), p = current.frames[k].p;
+  const x0 = (W - w - gap - side) / 2, x1 = x0 + w + gap;
   g.strokeStyle = colour("--line");
   g.strokeRect(x0, 8, w, h);
+  g.strokeRect(x1, 8, side, h);
   g.font = "14px system-ui, sans-serif";
   if (p) {
-    const at = (i) => [x0 + (p[3 * i] / 1000) * w, 8 + (p[3 * i + 1] / 1000) * h];
-    g.save(); g.beginPath(); g.rect(x0, 8, w, h); g.clip();
-    g.strokeStyle = colour("--ink"); g.lineWidth = 2;
-    for (const b of BONES) { g.beginPath(); b.forEach((i, n) => (n ? g.lineTo(...at(i)) : g.moveTo(...at(i)))); g.stroke(); }
-    g.fillStyle = colour("--hit");
-    for (let i = 0; i < 21; i++) { g.beginPath(); g.arc(...at(i), 3.5, 0, 7); g.fill(); }
-    g.restore();
+    const px = (i) => [(p[3 * i] / 1000) * w, (p[3 * i + 1] / 1000) * h];
+    const all = Array.from({ length: 21 }, (_, i) => px(i)), xs = all.map((q) => q[0]), ys = all.map((q) => q[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const zoom = (0.8 * side) / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 1);
+    hand(g, (i) => [x0 + px(i)[0], 8 + px(i)[1]], [x0, 8, w, h], 1, 1.2);
+    hand(g, (i) => [x1 + side / 2 + zoom * (px(i)[0] - cx), 8 + h / 2 + zoom * (px(i)[1] - cy)], [x1, 8, side, h], 2.5, 4);
   } else {
     g.fillStyle = colour("--muted"); g.textAlign = "center";
-    g.fillText("no hand found", W / 2, 8 + h / 2); g.textAlign = "left";
+    g.fillText("no hand found", x1 + side / 2, 8 + h / 2); g.textAlign = "left";
   }
 
   const n = current.frames.length, left = 92, bw = (W - left - 8) / n;

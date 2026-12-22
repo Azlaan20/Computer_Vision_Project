@@ -75,9 +75,9 @@ def build(data: Path) -> None:
 
 
 def still(config: Config) -> None:
-    """Relative depth and feature matching on a picture of the 2025 coursework and its shifted copy."""
-    image = cv2.imread(str(ROOT / "pose_all_limbs.jpg"))[:, :640]
-    moved = cv2.warpAffine(image, np.float32([[1, 0, 9], [0, 1, 5]]), (640, 360), borderMode=cv2.BORDER_REFLECT)
+    """Relative depth and feature matching on a photo of a motor test setup and its shifted copy."""
+    image = cv2.imread(str(ROOT / "evaluation" / "still_source.jpg"))
+    moved = cv2.warpAffine(image, np.float32([[1, 0, 9], [0, 1, 5]]), (640, 480), borderMode=cv2.BORDER_REFLECT)
     hands = HandTracker(config.inference)
     chain = Chain(hands, DepthEstimator(), config)
     chain.process(Frame(0, 0.0, image))

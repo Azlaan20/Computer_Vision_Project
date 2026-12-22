@@ -1,0 +1,64 @@
+# Hand gestures from a camera image
+
+[![CI](https://github.com/Azlaan20/Computer_Vision_Project/actions/workflows/python-app.yml/badge.svg)](https://github.com/Azlaan20/Computer_Vision_Project/actions/workflows/python-app.yml)
+
+A small vision chain in Python: webcam or video → hand landmarks → gesture with a confidence → temporal step against flicker, plus relative depth and feature matching. It runs on the CPU and also without a camera. The gestures were tested on @@N@@ photos of @@P@@ people whom the program had never seen.
+
+**[Open the replay in the browser](https://azlaan20.github.io/Computer_Vision_Project/)** (calculated in advance, no camera needed) · [Evaluation](docs/EVALUATION.md) · [Method](docs/METHODOLOGY.md)
+
+> **Two parts.** The coursework of 2025 (body pose, relative depth, SIFT) by **Azlaan Ranjha and Adnan Sami** is described in [COURSEWORK_2025.md](docs/COURSEWORK_2025.md). The hand gesture chain in `perception/` and its evaluation were added in December 2026.
+
+## Results
+
+@@RESULTS@@
+
+## Try it
+
+Python 3.11 or 3.12:
+
+```
+git clone https://github.com/Azlaan20/Computer_Vision_Project
+cd Computer_Vision_Project
+pip install -r requirements-lock.txt && pip install --no-deps -e .
+python -m perception.download                       # two models, 74 MB, checked by SHA-256
+python -m perception --camera 0                     # webcam, q ends it
+python -m perception --video clip.avi --out run.jsonl --save drawn.mp4
+```
+
+On Linux the packages `libegl1 libgles2 libgl1` are needed. The webcam picture stays on your computer.
+
+| Show | Gesture |
+|---|---|
+| index finger up | one finger |
+| index and middle finger | two fingers |
+| all fingers straight | open hand |
+| all fingers bent, thumb does not matter | fist |
+
+Every threshold can be changed with a JSON file (`--config`), see [`config.py`](perception/config.py).
+
+## Check it
+
+```
+pytest -q tests                                     # 41 tests, most of them without models
+python evaluation/freeze.py                         # frozen files unchanged
+python evaluation/build_demo.py --check             # recalculates every decision on the demo page
+```
+
+The complete evaluation is described in the [protocol](docs/PROTOCOL.md).
+
+## Limitations
+
+- Four gestures of one hand, facing the camera. The thumb is ignored. With two hands in the image, the program may take the wrong one.
+- **Movement was tested with simulated clips made from photos, not with real videos.** A suitable public video data set could not be downloaded.
+- Darkness and covering are simulated too.
+- The hand model was made by Google and may have been trained on similar pictures. Only the rules after it are new here.
+- Relative depth has no unit and is not a distance.
+- The computing time leaves out camera and display. It is no real-time claim.
+
+## Documents and rights
+
+[Method](docs/METHODOLOGY.md) · [Protocol](docs/PROTOCOL.md) · [Evaluation](docs/EVALUATION.md) · [Coursework 2025](docs/COURSEWORK_2025.md) · [Security](SECURITY.md)
+
+**No licence has been chosen yet,** because the coursework has two authors. Please ask before reusing the code. Photos: [HaGRID](https://github.com/hukenovs/hagrid) and its [sample by C. Mills](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p), CC BY-SA 4.0. They are not in this repository. The landmarks in `site/data.json` and the list in `evaluation/photos_manifest.json` come from them and are under the same licence.
+
+Developed with AI-assisted programming tools.

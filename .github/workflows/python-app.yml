@@ -28,10 +28,12 @@ jobs:
       - run: uv run --no-sync pytest -q tests --cov=perception --cov-report=term-missing --cov-fail-under=80
       - name: The same replay twice gives the same result
         run: |
-          uv run --no-sync python -m perception --images tests/replay --fps 10 --out a.jsonl
-          uv run --no-sync python -m perception --images tests/replay --fps 10 --out b.jsonl
-          cmp a.jsonl b.jsonl
-          uv run --no-sync python evaluation/freeze.py
+          uv run --no-sync python -c "from pathlib import Path; from benchmark import fixture; fixture(Path('out/clip.avi'))"
+          uv run --no-sync python -m perception --video out/clip.avi --out out/a.jsonl
+          uv run --no-sync python -m perception --video out/clip.avi --out out/b.jsonl
+          cmp out/a.jsonl out/b.jsonl
+      - run: uv run --no-sync python evaluation/build_demo.py --check # the decisions on the demo page
+      - run: uv run --no-sync python evaluation/freeze.py # frozen files unchanged
 
   # the coursework part of 2025
   verify:
