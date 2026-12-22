@@ -3,7 +3,7 @@ name = "perception"
 version = "1.0.0"
 description = "Hand gestures, relative depth and feature matching on the CPU, with offline replay"
 requires-python = ">=3.11,<3.13"
-dependencies = ["mediapipe==1.4.0", "opencv-contrib-python==4.11.0.86", "numpy==2.4.6", "onnxruntime==1.32.0"]
+dependencies = ["mediapipe==1.4.0", "opencv-contrib-python==5.1.0.95", "numpy==2.4.6", "onnxruntime==1.32.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=9", "pytest-cov>=7", "ruff==0.17.8", "psutil>=7"]
@@ -12,7 +12,7 @@ dev = ["pytest>=9", "pytest-cov>=7", "ruff==0.17.8", "psutil>=7"]
 packages = ["perception"]
 
 [build-system]
-requires = ["setuptools>=80"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [tool.ruff]
