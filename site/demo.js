@@ -86,7 +86,7 @@ function draw() {
 
 function step(now) {
   if (!playing) return;
-  t += ((now - last) / 1000) * Number($("speed").value);
+  t += (Math.max(0, now - last) / 1000) * Number($("speed").value);
   last = now;
   if (t * data.fps >= current.frames.length) t = 0;
   draw();
