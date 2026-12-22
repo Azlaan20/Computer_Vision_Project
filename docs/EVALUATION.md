@@ -2,7 +2,15 @@
 
 Definitions and limits: [PROTOCOL.md](PROTOCOL.md), committed before the held-out part was used. Each held-out run was made once. Raw numbers: `evaluation/results/`.
 
-<!-- summary -->
+**All 10 limits were met.** That does not make the program good everywhere: one in seven other gestures is taken for one of the four, the temporal step brings no clear gain in calm clips, and movement was only simulated.
+
+| Limits | | Held out | Met |
+|---|---|---|---|
+| G1 to G3 | clean photos | macro F1 0.874 | yes |
+| G4 | dark photos | 0.677 | yes |
+| G5 | covered hands | 0.687 | yes |
+| G6 to G9 | temporal step | section 2 | yes |
+| G10 | 95th percentile of the time per frame | 75 ms, limit 100 ms | yes |
 
 ## 1. Photos of people not seen before
 
@@ -51,7 +59,21 @@ The temporal step removes most of the flicker and bridges short disturbances. Th
 
 ## 3. Speed and memory
 
-<!-- speed -->
+900 frames of a clip, 640 × 480, measured alone on the test laptop (AMD Ryzen, 12 logical processors, no graphics card). Times in ms, `evaluation/results/timing.json`.
+
+| | Gestures only: median | 95th | 99th | longest | Complete: median | 95th | 99th | longest |
+|---|---|---|---|---|---|---|---|---|
+| Hand landmarks | 12.6 | 15.5 | | | 12.6 | 16.9 | | |
+| Gesture rules and temporal step | 0.2 | 0.3 | | | 0.2 | 0.3 | | |
+| Depth (not on every frame) | - | - | | | 0.0 | 44.0 | | |
+| Feature matching | - | - | | | 6.7 | 9.0 | | |
+| Reading and drawing the image (sum of both percentiles) | 2.9 | 4.4 | | | 8.2 | 11.6 | | |
+| **Everything** | **15.9** | **20.0** | **29.6** | **40.1** | **29.7** | **74.6** | **81.0** | **95.5** |
+
+- The complete chain handles 27 images per second. 29 % of its frames take longer than the 33 ms between two images of a 30 Hz camera, because the depth model runs in some of them.
+- The process uses up to 452 MB of memory.
+- An earlier run, with another calculation on the same computer, gave 86 ms for the 95th percentile. The limit was met in both.
+- Camera and display delays are not included, and an ordinary operating system guarantees nothing. This is **no real-time claim**.
 
 ## 4. Errors
 

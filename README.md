@@ -28,7 +28,12 @@ Code, settings and ten limits were [fixed before the test](docs/PROTOCOL.md). Ev
 | Changes of the output per minute | 125 | **18** |
 | Median delay | **67 ms** | 167 ms |
 
-<!-- speed -->
+| Time per frame on a laptop CPU, 640 × 480 | Median | 95 % below | Images per second |
+|---|---|---|---|
+| Gestures only | 16 ms | 20 ms | 61 |
+| With depth and feature matching | 30 ms | 75 ms (limit 100 ms) | 27 |
+
+These times include reading and drawing the image, but not the camera and the display. This is no real-time guarantee.
 
 **One in seven photos of other gestures triggers one of the four gestures.** In the dark, about a third of the hands is not found. All errors: [evaluation](docs/EVALUATION.md#4-errors).
 
