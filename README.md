@@ -2,15 +2,35 @@
 
 [![CI](https://github.com/Azlaan20/Computer_Vision_Project/actions/workflows/python-app.yml/badge.svg)](https://github.com/Azlaan20/Computer_Vision_Project/actions/workflows/python-app.yml)
 
-A small vision chain in Python: webcam or video → hand landmarks → gesture with a confidence → temporal step against flicker, plus relative depth and feature matching. It runs on the CPU and also without a camera. The gestures were tested on @@N@@ photos of @@P@@ people whom the program had never seen.
+A small vision chain in Python: webcam or video → hand landmarks → gesture with a confidence → temporal step against flicker, plus relative depth and feature matching. It runs on the CPU and also without a camera. The gestures were tested on 1,859 photos of 1,129 people whom the program had never seen.
 
 **[Open the replay in the browser](https://azlaan20.github.io/Computer_Vision_Project/)** (calculated in advance, no camera needed) · [Evaluation](docs/EVALUATION.md) · [Method](docs/METHODOLOGY.md)
+
+<p align="center"><img src="docs/replay.webp" width="760" alt="Hand landmarks with one straight finger, and bars comparing truth, single frames and stabilised output"></p>
+
+*A real photo with simulated movement. Landmarks from HaGRID photos, CC BY-SA 4.0.*
 
 > **Two parts.** The coursework of 2025 (body pose, relative depth, SIFT) by **Azlaan Ranjha and Adnan Sami** is described in [COURSEWORK_2025.md](docs/COURSEWORK_2025.md). The hand gesture chain in `perception/` and its evaluation were added in December 2026.
 
 ## Results
 
-@@RESULTS@@
+Code, settings and ten limits were [fixed before the test](docs/PROTOCOL.md). Every held-out set was scored once.
+
+| Held-out test | First settings | **Final settings** | Limit |
+|---|---|---|---|
+| Clean photos, macro F1 of five classes | 0.78 | **0.87** (0.86 to 0.89) | 0.80 |
+| Dark photos (simulated) | 0.31 | **0.68** | 0.55 |
+| Hand partly covered (simulated) | 0.54 | **0.69** | 0.58 |
+
+| Simulated clips with disturbances | Single frame | **Temporal step** |
+|---|---|---|
+| Right frames | 0.68 | **0.80** |
+| Changes of the output per minute | 125 | **18** |
+| Median delay | **67 ms** | 167 ms |
+
+<!-- speed -->
+
+**One in seven photos of other gestures triggers one of the four gestures.** In the dark, about a third of the hands is not found. All errors: [evaluation](docs/EVALUATION.md#4-errors).
 
 ## Try it
 

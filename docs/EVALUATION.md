@@ -2,7 +2,7 @@
 
 Definitions and limits: [PROTOCOL.md](PROTOCOL.md), committed before the held-out part was used. Each held-out run was made once. Raw numbers: `evaluation/results/`.
 
-@@SUMMARY@@
+<!-- summary -->
 
 ## 1. Photos of people not seen before
 
@@ -51,7 +51,7 @@ The temporal step removes most of the flicker and bridges short disturbances. Th
 
 ## 3. Speed and memory
 
-@@SPEED@@
+<!-- speed -->
 
 ## 4. Errors
 

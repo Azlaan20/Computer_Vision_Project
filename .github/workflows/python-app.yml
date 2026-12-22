@@ -28,6 +28,7 @@ jobs:
       - run: uv run --no-sync pytest -q tests --cov=perception --cov-report=term-missing --cov-fail-under=80
       - name: The same replay twice gives the same result
         run: |
+          mkdir -p out
           uv run --no-sync python -c "from pathlib import Path; from benchmark import fixture; fixture(Path('out/clip.avi'))"
           uv run --no-sync python -m perception --video out/clip.avi --out out/a.jsonl
           uv run --no-sync python -m perception --video out/clip.avi --out out/b.jsonl
