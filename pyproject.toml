@@ -1,0 +1,32 @@
+[project]
+name = "perception"
+version = "1.0.0"
+description = "Hand gestures, relative depth and feature matching on the CPU, with offline replay"
+requires-python = ">=3.11,<3.13"
+dependencies = ["mediapipe==1.4.0", "opencv-contrib-python==4.11.0.86", "numpy==2.4.6", "onnxruntime==1.32.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "pytest-cov>=7", "ruff==0.17.8", "psutil>=7"]
+
+[tool.setuptools]
+packages = ["perception"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 120
+# the coursework files keep their own format and are checked with "ruff check --isolated"
+extend-exclude = ["pipeline.py", "live.py", "benchmark.py", "fetch_models.py", "clean_midas_cache.py", "Task_1.py", "Task_2.py", "test_pipeline.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "PT", "NPY", "RUF"]
+ignore = ["B905", "RUF007", "PT012", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "test_pipeline.py"]
+addopts = "-q"

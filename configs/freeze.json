@@ -1,0 +1,23 @@
+{
+ "configs/default.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+ "configs/first.json": "e2834f9f41ef32cce8e842850f52e4e909c565fe06b6a3b2369fbcf2ebefa82d",
+ "docs/PROTOCOL.md": "4dc0a7acf4549825fa5ca9dca8ed38a26613ef41e5df0abdf2083f9e7454b317",
+ "evaluation/evaluate.py": "3155d0059df11082d00dfe840b11c1eb54d9fe8c76da48f86d4ce9db31a4b3d7",
+ "evaluation/photos.json": "113b9e39b4ad18f2ce8207f30085d3d075fc3e605374302eab58a6c875e70c62",
+ "evaluation/photos.py": "b1ac1755084485e9da44a73d62624350040236327bde57e09a91a8dc965e904f",
+ "evaluation/photos_manifest.json": "6fd47033a358424774e354b7a4381946731cd48a612f5f839ea79c8a104ea92b",
+ "evaluation/sequences.py": "44246dceeaf1063e16eb11cf99aecea6e013b1adbcdc0359b1d582f6c55381a5",
+ "evaluation/timing.py": "3075b3b74d7f42cd8c13e5cc11611880a7616ffa7d5d3d219e9cb6eb9f2795d1",
+ "perception/__init__.py": "0b8070bd10484cc2a0bc78415337533d509174e47c5191840215478c9a191d31",
+ "perception/__main__.py": "649502e8f5a29c135fc4ed39fee2abb6400548871335e8c87cb51329fc1814bd",
+ "perception/capture.py": "51e6ce1bccba3dfe88762b62ce5fcb7f8f3d0153058519602dfbd1f513136da0",
+ "perception/chain.py": "c8290b6efd29f512f62999cf68d261bdcb8733e62d9a5169ad0fdeac29e54e80",
+ "perception/config.py": "34fe3f14f940af6a8f9f506b5591fade6aa803d881b4a232a02b75eb88d561eb",
+ "perception/download.py": "5ee07e1fa4247d9f73addb74a88e50327ef294b5dfff09039ce2baa0768218e9",
+ "perception/features.py": "4f9cbab867861361ca8dda0a105232aaad1f588bff4b3ff34da65385646f1a06",
+ "perception/gestures.py": "2199935f26bd3f1b8debff12b6c1ccbf7a6192f5a690081537e4199ac4699a45",
+ "perception/inference.py": "3ab558dda77a6ce77d284de235f79542fde6c4fdcc4a96658b4a3549abd02f51",
+ "perception/overlay.py": "84a1b5c65b6123bdd137a1ba0352141698d28a6635ede12eb2b3bdf9ab1234ed",
+ "perception/temporal.py": "4259f08347fc592382f733180762d1d4a343e071e0cb8959e004c1ce812012f3",
+ "requirements-lock.txt": "d4b9d2dcaf95667461da947b27cb2d1892cf24083411e215160376c8f9c281c6"
+}

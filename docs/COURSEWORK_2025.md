@@ -1,12 +1,12 @@
-# Real-Time Pose Estimation and Gesture Recognition
+# Coursework 2025: pose estimation and gesture recognition
 
-NUST College of E&ME computer vision coursework (2025), Azlaan Ranjha and Adnan Sami. The [report](Project_Report.pdf), [assignment](Project%20Statement.pdf) and original screenshots document the classroom system. The current validation edition keeps the webcam demonstrations and separates computation from display.
+NUST College of E&ME computer vision coursework (2025), Azlaan Ranjha and Adnan Sami. The [report](../Project_Report.pdf) and original screenshots document the classroom system. The current validation edition keeps the webcam demonstrations and separates computation from display.
 
-![Original pose and relative depth display](pose_all_limbs.jpg)
+![Original pose and relative depth display](../pose_all_limbs.jpg)
 
 ## Reproduce the CPU benchmark
 
-Use a fresh Python 3.11 virtual environment from this directory. Install the system OpenGL runtime (Ubuntu packages libegl1 libgles2 libgl1) on minimal Linux machines.
+Use a fresh Python 3.11 virtual environment from the main directory of this repository. Install the system OpenGL runtime (Ubuntu packages libegl1 libgles2 libgl1) on minimal Linux machines.
 
 ```sh
 python -m pip install -U pip setuptools
@@ -22,7 +22,7 @@ python benchmark.py --fixture --input results/smoke.avi --device cpu --output re
 
 Only setup requires network access. To repeat, omit --fixture and choose a new output file. Substitute a local video with valid FPS for the AVI to test a recording. CI retains JSON for 14 days. For CUDA depth inference use a separate environment with the matching onnxruntime-gpu wheel instead of onnxruntime and compatible NVIDIA drivers, then select --device cuda. Pose remains on CPU. GPU performance is unverified.
 
-[Local CPU baseline](baseline.json) records platform, processor, Python and versions in MediaPipe, ONNX Runtime, OpenCV, NumPy order. The smoke clip cycles the 640×360 left panels of pose_all_limbs.jpg and pose_gesture_detected.jpg three times with normal, dim, bright, reduced contrast and centre masking variants. These are annotated-screen captures with overlays, assembled into MJPEG at 15 FPS. They provide no reference coordinates or gesture labels and no natural motion. Detection counts measure operational coverage only. No PCK, F1 or general accuracy estimate is justified.
+[Local CPU baseline](../baseline.json) records platform, processor, Python and versions in MediaPipe, ONNX Runtime, OpenCV, NumPy order. The smoke clip cycles the 640×360 left panels of pose_all_limbs.jpg and pose_gesture_detected.jpg three times with normal, dim, bright, reduced contrast and centre masking variants. These are annotated-screen captures with overlays, assembled into MJPEG at 15 FPS. They provide no reference coordinates or gesture labels and no natural motion. Detection counts measure operational coverage only. No PCK, F1 or general accuracy estimate is justified.
 
 The first five frames warm up tracking and kernels. Initialization covers capture and model setup. Inference times both model API calls including internal preprocessing. Pipeline times include decode, preprocessing, inference, resizing, sampling, gesture rules and SIFT, excluding display, file output and playback delays. FPS uses reciprocal mean pipeline time. Missing counts the shortfall against decoder metadata when available. Model errors abort the run. The Windows CPU sample processed 30/30 frames, with visible joints on 10/25 measured frames and 6.89 FPS. Tail percentiles on 25 samples are descriptive only. Historical speed estimates lack a comparable protocol and are retired. For a controlled same-machine run only, --max-p95-ms 300 allows roughly 58% headroom over the recorded 190 ms p95. Shared CI checks completion and detections without a timing gate.
 

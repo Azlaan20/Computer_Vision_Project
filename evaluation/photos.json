@@ -1,0 +1,7 @@
+{
+ "classes": {"one": "one finger", "peace": "two fingers", "palm": "open hand", "stop": "open hand", "fist": "fist",
+             "ok": "other", "rock": "other", "three": "other", "call": "other"},
+ "thumb_classes": {"like": "fist", "four": "open hand"},
+ "development_share": 0.34,
+ "cases": {"clean": {}, "dark": {"light": 0.25, "noise": 8}, "covered": {"cover": 0.4}}
+}

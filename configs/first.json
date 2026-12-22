@@ -1,0 +1,4 @@
+{
+ "inference": {"section": 1.0, "dark": 0},
+ "gesture": {"min_hand_size": 0.05}
+}
