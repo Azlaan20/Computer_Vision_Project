@@ -42,8 +42,10 @@ The first version looked good on photos but often failed on videos: its hand tra
 
 | Time per frame on a laptop CPU, 640 × 480 | Median | 95 % below | Images per second |
 |---|---|---|---|
-| Gestures only | 16 ms | 20 ms | 61 |
-| With depth and feature matching | 30 ms | 75 ms (limit 100 ms) | 27 |
+| Gestures only | 26 ms | 34 ms | 38 |
+| With depth and feature matching | 38 ms | 88 ms (limit 100 ms) | 21 |
+
+Version 2.0 was faster (16 and 30 ms, 75 ms), because it did not search the hand anew in every frame.
 
 These times include reading and drawing the image, but not the camera and the display. This is no real-time guarantee.
 

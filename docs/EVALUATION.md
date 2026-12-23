@@ -89,6 +89,16 @@ The temporal step removes most of the flicker and bridges short disturbances. Th
 
 ## 3. Speed and memory
 
+**Version 2.1**, the present one, measured on 23 December 2026 with little other work on the laptop: `evaluation/results/timing_2_1.json`. 900 frames, times in ms.
+
+| | Median | 95th | 99th | longest | Images per second |
+|---|---|---|---|---|---|
+| Gestures only | 25.6 | 33.6 | 45.0 | 51.3 | 38 |
+| Complete chain | 37.9 | **88.0** (limit 100) | 115.5 | 259.7 | 21 |
+
+Searching the hand anew in every frame costs about 10 ms. **94 % of the frames of the complete chain take longer than the 33 ms** between two images of a 30 Hz camera, so it would skip images there. The numbers below are those of version 2.0, which the first protocol scored.
+
+
 900 frames of a clip, 640 × 480, measured alone on the test laptop (AMD Ryzen, 12 logical processors, no graphics card). Times in ms, `evaluation/results/timing.json`.
 
 | | Gestures only: median | 95th | 99th | longest | Complete: median | 95th | 99th | longest |
