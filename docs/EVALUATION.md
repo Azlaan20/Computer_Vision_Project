@@ -2,6 +2,8 @@
 
 **Section 0 is about version 2.1 on recorded videos. Sections 1 to 5 describe version 2.0 on photos and simulated clips, unchanged.**
 
+**Package versions:** all scores here were measured with OpenCV 4.11.0.86. The packages of those runs are kept in `evaluation/requirements-evaluated.txt`. The program now installs OpenCV 4.14.0.94, because the FFmpeg in the older one has a security flaw when it opens a crafted video (CVE-2026-8461). Both versions were compared with program version 2.1 on the development data: the result was the same for each of 1,009 photos, clean, dark and covered, and the scores of 60 simulated clips, calm and disturbed, were the same. The held-out data, the recorded videos and the computing time were not measured again.
+
 ## 0. Recorded videos of 16 people
 
 [Protocol](PROTOCOL_VIDEOS.md), frozen before a held-out clip was opened (`configs/freeze_videos.json`), each setting scored once. **All 7 limits met.**
