@@ -345,7 +345,7 @@ def test_sections_cover_the_image_and_points_are_mapped_back():
         def __init__(self):
             self.sizes = []
 
-        def detect_for_video(self, frame, t_ms):
+        def detect(self, frame):
             self.sizes.append((frame.width, frame.height))
             found = len(self.sizes) >= 3  # found in the second section: right, top
 
@@ -363,6 +363,18 @@ def test_sections_cover_the_image_and_points_are_mapped_back():
     assert hands[:2] == [None, None]
     assert model.sizes == [(200, 100), (120, 60), (120, 60), (120, 60)]  # stays in the section with the hand
     assert np.allclose(hands[2].points[0], [0.4 + 0.5 * 0.6, 0.25 * 0.6, 0.06])
+    for t in range(4, 8):
+        tracker.detect(image, t)
+    assert model.sizes[-2:] == [(200, 100), (200, 100)]  # after five frames the whole image is tried and kept
+
+
+def test_ok_sign_is_not_an_open_hand():
+    hand = make_hand("open hand")
+    assert recognise(hand, Gesture(), 4 / 3).label == "open hand"
+    hand.points[4] = hand.points[8] + [0.01, 0, 0]  # tip of the thumb on the tip of the index finger
+    r = recognise(hand, Gesture(), 4 / 3)
+    assert (r.label, r.reason) == (UNKNOWN, "thumb touches index finger")
+    assert recognise(hand, Gesture(pinch=0), 4 / 3).label == "open hand"
 
 
 def test_only_dark_images_are_brightened():

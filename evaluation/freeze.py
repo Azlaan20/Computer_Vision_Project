@@ -13,18 +13,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "configs" / "freeze.json"
+TARGET = ROOT / "configs" / "freeze_videos.json"
 FILES = (
-    "docs/PROTOCOL.md",
+    "docs/PROTOCOL_VIDEOS.md",
     "configs/default.json",
-    "configs/first.json",
+    "configs/version_2.json",
     "requirements-lock.txt",
-    "evaluation/photos.json",
-    "evaluation/photos_manifest.json",
-    "evaluation/photos.py",
-    "evaluation/sequences.py",
-    "evaluation/timing.py",
-    "evaluation/evaluate.py",
+    "evaluation/videos.json",
+    "evaluation/videos.py",
+    "evaluation/evaluate_videos.py",
     "perception/**/*.py",
 )
 

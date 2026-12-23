@@ -15,6 +15,7 @@ from .gestures import Hand
 
 ROOT = Path(__file__).resolve().parents[1]
 WEIGHTS = ROOT / ".weights"
+RECHECK = 5  # frames between two looks at the whole image while a section is in use
 # name: (address with a fixed version, SHA-256)
 MODELS = {
     "hand_landmarker.task": (
@@ -93,8 +94,9 @@ class HandTracker:
         import mediapipe as mp
 
         s = settings or Inference()
-        self._mp, self._still = mp, still
+        self._mp, self._still, self._follow = mp, still, s.follow and not still
         self._views, self._view, self._dark = views(s.section), 0, s.dark
+        self._in_section = 0
         vision = mp.tasks.vision
         path = model_path("hand_landmarker.task", folder)
         try:
@@ -102,7 +104,7 @@ class HandTracker:
                 vision.HandLandmarkerOptions(
                     # bytes, because the library cannot open paths with special characters on Windows
                     base_options=mp.tasks.BaseOptions(model_asset_buffer=path.read_bytes()),
-                    running_mode=vision.RunningMode.IMAGE if still else vision.RunningMode.VIDEO,
+                    running_mode=vision.RunningMode.VIDEO if self._follow else vision.RunningMode.IMAGE,
                     num_hands=1,
                     min_hand_detection_confidence=s.min_detection,
                     min_hand_presence_confidence=s.min_presence,
@@ -117,7 +119,13 @@ class HandTracker:
         if self._still:
             hands = (self._search(image, v, None) for v in self._views)
             return next((h for h in hands if h is not None), None)
-        hand = self._search(image, self._views[self._view], round(t_ms))
+        if self._view and not self._follow:
+            # A section can cut off a finger. Every few frames the whole image gets another chance.
+            self._in_section += 1
+            if self._in_section % RECHECK == 0 and (hand := self._search(image, self._views[0], None)) is not None:
+                self._view = 0
+                return hand
+        hand = self._search(image, self._views[self._view], round(t_ms) if self._follow else None)
         if hand is None:
             self._view = (self._view + 1) % len(self._views)
         return hand
