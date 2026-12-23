@@ -1,0 +1,66 @@
+{
+ "split": "heldout",
+ "fps": 30,
+ "cases": {
+  "calm": {
+   "single_frame": {
+    "clips": 60,
+    "right_share": 0.803095238095238,
+    "right_share_interval95": [
+     0.7411904761904762,
+     0.8647678571428571
+    ],
+    "false_share": 0.13666666666666666,
+    "changes_per_minute": 114.27272727272728,
+    "gestures": 120,
+    "missed": 11,
+    "delay_median_ms": 0.0,
+    "delay_p95_ms": 253.33333333333317
+   },
+   "stabilised": {
+    "clips": 60,
+    "right_share": 0.8169047619047619,
+    "right_share_interval95": [
+     0.7530833333333333,
+     0.8802380952380953
+    ],
+    "false_share": 0.11583333333333333,
+    "changes_per_minute": 12.818181818181818,
+    "gestures": 120,
+    "missed": 15,
+    "delay_median_ms": 133.33333333333334,
+    "delay_p95_ms": 659.999999999999
+   }
+  },
+  "disturbed": {
+   "single_frame": {
+    "clips": 60,
+    "right_share": 0.6578571428571429,
+    "right_share_interval95": [
+     0.6030892857142858,
+     0.7121488095238097
+    ],
+    "false_share": 0.12875,
+    "changes_per_minute": 182.1818181818182,
+    "gestures": 120,
+    "missed": 13,
+    "delay_median_ms": 0.0,
+    "delay_p95_ms": 246.66666666666592
+   },
+   "stabilised": {
+    "clips": 60,
+    "right_share": 0.7985714285714285,
+    "right_share_interval95": [
+     0.7354642857142857,
+     0.8654761904761904
+    ],
+    "false_share": 0.13,
+    "changes_per_minute": 18.545454545454547,
+    "gestures": 120,
+    "missed": 16,
+    "delay_median_ms": 133.33333333333334,
+    "delay_p95_ms": 551.6666666666661
+   }
+  }
+ }
+}

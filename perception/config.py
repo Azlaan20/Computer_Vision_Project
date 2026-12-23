@@ -14,6 +14,7 @@ class Inference:
     min_detection: float = 0.5  # palm detector
     min_presence: float = 0.5  # below this the tracker searches the hand again
     min_tracking: float = 0.5
+    follow: bool = False  # True: follow the hand from frame to frame. Faster, but an old finger position can stick
     section: float = 0.6  # size of the enlarged sections that are searched when the whole image shows no hand, 1 = off
     dark: float = 70.0  # images with a lower mean brightness (0 to 255) are brightened before the search, 0 = off
     depth_every: int = 5  # relative depth on every n-th frame, 0 switches it off
@@ -27,12 +28,13 @@ class Gesture:
     min_confidence: float = 0.5  # weaker gestures become "unknown"
     min_hand_score: float = 0.5  # weaker hands are ignored
     min_hand_size: float = 0.02  # palm length over image height, smaller hands are ignored
+    pinch: float = 0.25  # thumb and index tip closer than this (palm lengths): an OK sign, not an open hand. 0 = off
     max_outside: int = 3  # landmarks outside the image that are accepted. More means the hand is cut off
 
 
 @dataclass(frozen=True)
 class Temporal:
-    window_ms: float = 300.0  # votes older than this are dropped
+    window_ms: float = 200.0  # votes older than this are dropped
     enter: float = 0.6  # share of the votes that switches a gesture on
     leave: float = 0.4  # and below which it is switched off
     min_votes: int = 3

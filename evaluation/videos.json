@@ -1,0 +1,682 @@
+{
+ "source": "Dataset for Dynamic Hand Gesture Recognition Systems, S. Porcu, A. Floris, L. Atzori, 2025, https://zenodo.org/records/16040322, doi:10.21227/43mn-bb52, CC BY 4.0",
+ "development_users": [
+  1,
+  2,
+  3
+ ],
+ "targets": {
+  "11": "open hand",
+  "13": "one finger",
+  "14": "two fingers",
+  "15": null,
+  "25": null
+ },
+ "videos": {
+  "class_11_User10_1.avi": {
+   "user": 10,
+   "class": 11,
+   "start": 23,
+   "end": 33,
+   "sha256": "be7c44f2dfd8fed7e56e1ceb8f515ebe4b0a342bc8666296e220f1f53aefdcd8"
+  },
+  "class_11_User11_1.avi": {
+   "user": 11,
+   "class": 11,
+   "start": 8,
+   "end": 20,
+   "sha256": "0ced502e136341bb9f4c6e0dd857518fac7a27c0f67a3a75917757575ae33bbb"
+  },
+  "class_11_User12_1.avi": {
+   "user": 12,
+   "class": 11,
+   "start": 25,
+   "end": 39,
+   "sha256": "bf17f71316d0215bcb790da6ce61bdbdf9cb0328886c4318c2249a68f5fb2b8b"
+  },
+  "class_11_User13_1.avi": {
+   "user": 13,
+   "class": 11,
+   "start": 21,
+   "end": 35,
+   "sha256": "8079ff5bd3e8c4079a7a52229531f4afffa81ab61f98341f2d767389d6458bd5"
+  },
+  "class_11_User14_1.avi": {
+   "user": 14,
+   "class": 11,
+   "start": 34,
+   "end": 49,
+   "sha256": "8de502e5d0cfd68fb91eedc61a84f6f8c68a37e8973af937e91eebc45a6c2b78"
+  },
+  "class_11_User15_1.avi": {
+   "user": 15,
+   "class": 11,
+   "start": 33,
+   "end": 45,
+   "sha256": "76a4d75b9d5b78ae7266d3ba7a2fefe5934ead578f050ae5ff6148bababa422d"
+  },
+  "class_11_User16_1.avi": {
+   "user": 16,
+   "class": 11,
+   "start": 39,
+   "end": 54,
+   "sha256": "749498f319c1662ed5022f1ec7589c6ec557842c50d0c5eb5a8c28f257a46eb7"
+  },
+  "class_11_User17_1.avi": {
+   "user": 17,
+   "class": 11,
+   "start": 24,
+   "end": 44,
+   "sha256": "dc5003199e9032aa61f77991dfa51d89967edd68e3b1ed0f47bd6ff74d242c9c"
+  },
+  "class_11_User18_1.avi": {
+   "user": 18,
+   "class": 11,
+   "start": 12,
+   "end": 26,
+   "sha256": "6b48fc170049990a30e4a5c46bdc864ce587ddb323c83428b45b55f074a60b44"
+  },
+  "class_11_User19_1.avi": {
+   "user": 19,
+   "class": 11,
+   "start": 29,
+   "end": 49,
+   "sha256": "66f24ca6ca23b70a07c879cff717f56255d887fc021b0c9e4a0aff822c2c7771"
+  },
+  "class_11_User1_1.avi": {
+   "user": 1,
+   "class": 11,
+   "start": 34,
+   "end": 56,
+   "sha256": "c9960e9c8b363714a632357dba4f9d17f2f32c82a1d80fd7fb5095ef4da4f55e"
+  },
+  "class_11_User20_1.avi": {
+   "user": 20,
+   "class": 11,
+   "start": 18,
+   "end": 33,
+   "sha256": "273b8071e3c28851f582bf33c0746d7089f5417999e5a0dccc5f7bacb646ef1a"
+  },
+  "class_11_User21_1.avi": {
+   "user": 21,
+   "class": 11,
+   "start": 20,
+   "end": 40,
+   "sha256": "d9129fee55f2c3af5fc60c1fb565bbf9ffcf5e40b1eddc373da84f404f80802d"
+  },
+  "class_11_User2_1.avi": {
+   "user": 2,
+   "class": 11,
+   "start": 21,
+   "end": 34,
+   "sha256": "40be00b43a50da80c06e78688ec1946e59a0b5bffb315346bd1303dd09532659"
+  },
+  "class_11_User3_1.avi": {
+   "user": 3,
+   "class": 11,
+   "start": 23,
+   "end": 38,
+   "sha256": "d9a2a663a5938a255c9bd68ead8548286b59a01d4d52c5b880456b7351c95ade"
+  },
+  "class_11_User6_1.avi": {
+   "user": 6,
+   "class": 11,
+   "start": 24,
+   "end": 39,
+   "sha256": "7ce02287b00eb67dc6e1efb12451a243a20e78d28367cb3c1bbc7697efac32eb"
+  },
+  "class_11_User7_1.avi": {
+   "user": 7,
+   "class": 11,
+   "start": 29,
+   "end": 41,
+   "sha256": "605d96f98c9d36b90d4571af9722fbbbe005b8a62af8a57a02c028fad4ed860b"
+  },
+  "class_11_User8_1.avi": {
+   "user": 8,
+   "class": 11,
+   "start": 23,
+   "end": 32,
+   "sha256": "ab8728cd5f477f8c30a68bc448e03d7460fec63719ccd2ff92ed8b44bdcc3599"
+  },
+  "class_11_User9_1.avi": {
+   "user": 9,
+   "class": 11,
+   "start": 25,
+   "end": 42,
+   "sha256": "79da28559511ae679b8ba2e667f25918c3a16f2a41e8e7efc8be7354d619bcf4"
+  },
+  "class_13_User10_1.avi": {
+   "user": 10,
+   "class": 13,
+   "start": 20,
+   "end": 84,
+   "sha256": "31ab710b4a10fea3405e44aa5b6a4ab45eb9a353b94fc095513b3cb9ee61cfe1"
+  },
+  "class_13_User11_1.avi": {
+   "user": 11,
+   "class": 13,
+   "start": 9,
+   "end": 31,
+   "sha256": "3107722797fa48d174e33fd87513d13748fbbe600c228da5cadb92ab86bc9ef4"
+  },
+  "class_13_User12_1.avi": {
+   "user": 12,
+   "class": 13,
+   "start": 12,
+   "end": 119,
+   "sha256": "27f2366c6e668c818feac802d8362a76d14b059eb0b0a9c761b7610850a2643b"
+  },
+  "class_13_User13_1.avi": {
+   "user": 13,
+   "class": 13,
+   "start": 17,
+   "end": 55,
+   "sha256": "62431af085d8d8ec1c9c2814e6af8fb73a533341abf2b846db2e59047184e2fc"
+  },
+  "class_13_User14_1.avi": {
+   "user": 14,
+   "class": 13,
+   "start": 23,
+   "end": 119,
+   "sha256": "cb78a642a4b461a27866b7d6c957d2f13137b331a10220d4906bc7490503fd2a"
+  },
+  "class_13_User15_1.avi": {
+   "user": 15,
+   "class": 13,
+   "start": 28,
+   "end": 119,
+   "sha256": "2042db02d0c042484512d0325a1414d1b2e60cb5cc0c85a663fc9ed2bcd9aaa3"
+  },
+  "class_13_User16_1.avi": {
+   "user": 16,
+   "class": 13,
+   "start": 27,
+   "end": 119,
+   "sha256": "fe7589bf581e4469fbb2cda307a6cf582dc11d7f67871065acf645ce06727d66"
+  },
+  "class_13_User17_1.avi": {
+   "user": 17,
+   "class": 13,
+   "start": 24,
+   "end": 119,
+   "sha256": "fee460d8b04fbddd3df7cdac8c588e83499420d6f4781d7221377755748f6f5c"
+  },
+  "class_13_User18_1.avi": {
+   "user": 18,
+   "class": 13,
+   "start": 1,
+   "end": 119,
+   "sha256": "f98573a288d02268a24163dcd49546393803471d6328b75602ac42bfdcaf8227"
+  },
+  "class_13_User19_1.avi": {
+   "user": 19,
+   "class": 13,
+   "start": 26,
+   "end": 119,
+   "sha256": "b8ca35ccb42dd9473a516fee87b552929e9301a7a0e6ed1e68dd5f2d92d2ad0e"
+  },
+  "class_13_User1_1.avi": {
+   "user": 1,
+   "class": 13,
+   "start": 30,
+   "end": 50,
+   "sha256": "2cab260cbe4eaace80970343ffdbf1e3d8e63c4eecbb080944a06f2efbbdd925"
+  },
+  "class_13_User20_1.avi": {
+   "user": 20,
+   "class": 13,
+   "start": 25,
+   "end": 119,
+   "sha256": "175197a151dc73f850cccd53a1672bde24dba50ed1ea80d64139a3fe8c9dcc3b"
+  },
+  "class_13_User21_1.avi": {
+   "user": 21,
+   "class": 13,
+   "start": 1,
+   "end": 119,
+   "sha256": "5560a8b68e607b90403bc952bc96900e914263a7f478f54f4c9ee9febe3d097b"
+  },
+  "class_13_User2_1.avi": {
+   "user": 2,
+   "class": 13,
+   "start": 19,
+   "end": 103,
+   "sha256": "660fa4a788911055093f32e556e7657b412c3247b4eabccd5ffe81aa5f2189bd"
+  },
+  "class_13_User3_1.avi": {
+   "user": 3,
+   "class": 13,
+   "start": 15,
+   "end": 119,
+   "sha256": "1353e033e0e11a3d1b09b1a84124fa25a88cf745bc70855fda763fa980977d01"
+  },
+  "class_13_User6_1.avi": {
+   "user": 6,
+   "class": 13,
+   "start": 19,
+   "end": 119,
+   "sha256": "a9117aed2d2a5fa47ef8fe8e713550b08a05a181685905589c18a128af2d662d"
+  },
+  "class_13_User7_1.avi": {
+   "user": 7,
+   "class": 13,
+   "start": 22,
+   "end": 112,
+   "sha256": "777215c1e2cac02a38a2bb4a49e55e502b5fbe0e5f0c9d7011a1f019b7c9b04f"
+  },
+  "class_13_User8_1.avi": {
+   "user": 8,
+   "class": 13,
+   "start": 23,
+   "end": 119,
+   "sha256": "a006fa2b8bc5a694c6b706224a3073a9c0ce0a18fa6e3a4cc0e98cecfe64b139"
+  },
+  "class_13_User9_1.avi": {
+   "user": 9,
+   "class": 13,
+   "start": 22,
+   "end": 101,
+   "sha256": "00797c724c38b5db7fca8b1e1adb44df8cfaa7a3378f2dcc7932b5076ca54f44"
+  },
+  "class_14_User10_1.avi": {
+   "user": 10,
+   "class": 14,
+   "start": 29,
+   "end": 100,
+   "sha256": "f248720e2508328d162abf11386f9f44803b9b4c03302ba628d35a66b83fb66b"
+  },
+  "class_14_User11_1.avi": {
+   "user": 11,
+   "class": 14,
+   "start": 14,
+   "end": 63,
+   "sha256": "77df849f4b72ba2cd61033e456e81c497a6ce7fd5441505d8d432431415be24f"
+  },
+  "class_14_User12_1.avi": {
+   "user": 12,
+   "class": 14,
+   "start": 16,
+   "end": 119,
+   "sha256": "07ba931619661f531ab6b1fde0dd1fadfa123a52b090a414273b284a972b4c52"
+  },
+  "class_14_User13_1.avi": {
+   "user": 13,
+   "class": 14,
+   "start": 15,
+   "end": 116,
+   "sha256": "0da51288bff5864de5f3eff258f33d32617f10574b85e48f0da093dfa647400a"
+  },
+  "class_14_User14_1.avi": {
+   "user": 14,
+   "class": 14,
+   "start": 21,
+   "end": 119,
+   "sha256": "1994fa2c33b446a77d5009d69952e58f4683a33b5f0f67ec2dbf0d9fef697f6d"
+  },
+  "class_14_User15_1.avi": {
+   "user": 15,
+   "class": 14,
+   "start": 23,
+   "end": 119,
+   "sha256": "d8811840c8302bc0b3b35f6e682d5e8a6ba50076b93057b8ce899e9a2abc50c3"
+  },
+  "class_14_User16_1.avi": {
+   "user": 16,
+   "class": 14,
+   "start": 26,
+   "end": 119,
+   "sha256": "e8aa8021cb03d018bb20a21b9942219f15d2a91cc079d9b563317a058553bdf2"
+  },
+  "class_14_User17_1.avi": {
+   "user": 17,
+   "class": 14,
+   "start": 21,
+   "end": 119,
+   "sha256": "cb032e4289af38889675e60909eca54c23baeb4b83ea572638341921e0fde2fe"
+  },
+  "class_14_User18_1.avi": {
+   "user": 18,
+   "class": 14,
+   "start": 18,
+   "end": 119,
+   "sha256": "7aa8eb3b1da40dada402d994a083401af3f1cde1e68d40a0fe276feb7bef8585"
+  },
+  "class_14_User19_1.avi": {
+   "user": 19,
+   "class": 14,
+   "start": 44,
+   "end": 119,
+   "sha256": "90dbb11dc57f3900621a899b0d814d2dfadad6d02647ed825b9176ea12254db7"
+  },
+  "class_14_User1_1.avi": {
+   "user": 1,
+   "class": 14,
+   "start": 17,
+   "end": 76,
+   "sha256": "9c9fefe570cba17a0a716180c1160073499d6177687cba2767a53177515f3077"
+  },
+  "class_14_User20_1.avi": {
+   "user": 20,
+   "class": 14,
+   "start": 33,
+   "end": 119,
+   "sha256": "c534089e795ba7b48c09f3bbdfb2f87429cb34d1890a2f5631f66e6c87dd4ea8"
+  },
+  "class_14_User21_1.avi": {
+   "user": 21,
+   "class": 14,
+   "start": 1,
+   "end": 119,
+   "sha256": "00cbe6847e30ad32d83d62a658830d51e55aa141063d789d8113b021972bbdda"
+  },
+  "class_14_User2_1.avi": {
+   "user": 2,
+   "class": 14,
+   "start": 32,
+   "end": 119,
+   "sha256": "56c611e1cf14a1f5c0905afba779c9737ed1c318cfee42be1ec6d4d1f372e814"
+  },
+  "class_14_User3_1.avi": {
+   "user": 3,
+   "class": 14,
+   "start": 18,
+   "end": 119,
+   "sha256": "5b141e83c2abc49201c9baa63522fd28d8770e94e8336c7ec46116b70454efc1"
+  },
+  "class_14_User6_1.avi": {
+   "user": 6,
+   "class": 14,
+   "start": 16,
+   "end": 119,
+   "sha256": "8c81a5baf4c7672e332f4a6636b29585cc528521e1154569e22736a70f90dc02"
+  },
+  "class_14_User7_1.avi": {
+   "user": 7,
+   "class": 14,
+   "start": 22,
+   "end": 76,
+   "sha256": "8a28fd446986147eb13286a1455d7deb5c09c02eaa60f3f3a41817be1e861add"
+  },
+  "class_14_User8_1.avi": {
+   "user": 8,
+   "class": 14,
+   "start": 23,
+   "end": 119,
+   "sha256": "053f9131b43289e186ade0c65ca2b380a9db728bb4fc06665cd00a41db7cbdeb"
+  },
+  "class_14_User9_1.avi": {
+   "user": 9,
+   "class": 14,
+   "start": 26,
+   "end": 114,
+   "sha256": "74066f3c5562c47122b7397ff311ccfae7469bf181383c86c317ec1819380336"
+  },
+  "class_15_User10_1.avi": {
+   "user": 10,
+   "class": 15,
+   "start": 28,
+   "end": 119,
+   "sha256": "841f726d30dbdfe79833be76711174e2424108e4cd6fecf9802e446da330d6c4"
+  },
+  "class_15_User11_1.avi": {
+   "user": 11,
+   "class": 15,
+   "start": 19,
+   "end": 55,
+   "sha256": "438c82a16b4334b4a180aba2ead6ea007a3a1ff4d9f36c1d642668dc78a3a60e"
+  },
+  "class_15_User12_1.avi": {
+   "user": 12,
+   "class": 15,
+   "start": 12,
+   "end": 119,
+   "sha256": "443f6977d109ca2014d90e2d3cc196affa99f25df43e511099a8f785f4af2533"
+  },
+  "class_15_User13_1.avi": {
+   "user": 13,
+   "class": 15,
+   "start": 14,
+   "end": 49,
+   "sha256": "2466125ddaab0c15db1dc11ea398c22ec34337e30af9b2d80816c54fac9e38ca"
+  },
+  "class_15_User14_1.avi": {
+   "user": 14,
+   "class": 15,
+   "start": 26,
+   "end": 119,
+   "sha256": "84642e8e0447ef1d8b0a73a9edf3be8be922aae1bd6bac7bee57fb36c919eb02"
+  },
+  "class_15_User15_1.avi": {
+   "user": 15,
+   "class": 15,
+   "start": 25,
+   "end": 119,
+   "sha256": "a568a7d7066ca2985fd83db7a60d9f30a406026bd4c6f270e33a0a01debdb2d6"
+  },
+  "class_15_User16_1.avi": {
+   "user": 16,
+   "class": 15,
+   "start": 25,
+   "end": 119,
+   "sha256": "77bfadde26fa6e626dc1ce4d60028fe4be2e296b05325a35aa870e2f69741a0c"
+  },
+  "class_15_User17_1.avi": {
+   "user": 17,
+   "class": 15,
+   "start": 26,
+   "end": 119,
+   "sha256": "bda3e0a6eec189320720ac331e0758852a940f99618e72ab62926cdaa438c8bc"
+  },
+  "class_15_User18_1.avi": {
+   "user": 18,
+   "class": 15,
+   "start": 8,
+   "end": 119,
+   "sha256": "bcd0857a14f5b9b4dee9947b40037f45fed3a02fe00f34905bfaee7ee63a169a"
+  },
+  "class_15_User19_1.avi": {
+   "user": 19,
+   "class": 15,
+   "start": 27,
+   "end": 119,
+   "sha256": "cb00a0f9a6c977b756cec69186756a1f349e564efdf28f928722926590d70b68"
+  },
+  "class_15_User1_1.avi": {
+   "user": 1,
+   "class": 15,
+   "start": 26,
+   "end": 100,
+   "sha256": "fc559fdf10d049d300203cc4a4c3f33d5f12621052e25a15d9b07e3a7aabce3d"
+  },
+  "class_15_User20_1.avi": {
+   "user": 20,
+   "class": 15,
+   "start": 26,
+   "end": 119,
+   "sha256": "d27a0669fe6418ff8ef694997be811c90f342b876c4c0f9a8236b9e631b46d3a"
+  },
+  "class_15_User21_1.avi": {
+   "user": 21,
+   "class": 15,
+   "start": 1,
+   "end": 119,
+   "sha256": "9f0c67db18b27f5deb971dbdf8215354546c0f12cd7a449662b598866e610c27"
+  },
+  "class_15_User2_1.avi": {
+   "user": 2,
+   "class": 15,
+   "start": 30,
+   "end": 119,
+   "sha256": "0ba31db70ad4ce8830891b0409bb98770891bd8bb27e30bf527c17555abd105d"
+  },
+  "class_15_User3_1.avi": {
+   "user": 3,
+   "class": 15,
+   "start": 18,
+   "end": 119,
+   "sha256": "43d8d53849c2c937f932f5694c33d198286651ee0145daf9f9113bdea3e8cfc9"
+  },
+  "class_15_User6_1.avi": {
+   "user": 6,
+   "class": 15,
+   "start": 18,
+   "end": 119,
+   "sha256": "61242d7d806bf22d0699682cb1caceb9d32e76bc82895c4dc8ad63b1cb69d1da"
+  },
+  "class_15_User7_1.avi": {
+   "user": 7,
+   "class": 15,
+   "start": 20,
+   "end": 104,
+   "sha256": "b5d174bc99f9d34f1c09c126b5e0a6753e94e317950cccb7b2a27217bded10a8"
+  },
+  "class_15_User8_1.avi": {
+   "user": 8,
+   "class": 15,
+   "start": 18,
+   "end": 106,
+   "sha256": "9008c3ab34134822d69c1d38c13198360743229d17ca830b02f536014a1febe0"
+  },
+  "class_15_User9_1.avi": {
+   "user": 9,
+   "class": 15,
+   "start": 22,
+   "end": 95,
+   "sha256": "c1cfef43b38c7605e26ba5b329ed13d84d84a19fbfa9b2749fe3c6ad74967661"
+  },
+  "class_25_User10_1.avi": {
+   "user": 10,
+   "class": 25,
+   "start": 29,
+   "end": 110,
+   "sha256": "7d7910fdf3977133044f934030791796d6ee092f0eb28a8f78c29b8f942e520f"
+  },
+  "class_25_User11_1.avi": {
+   "user": 11,
+   "class": 25,
+   "start": 12,
+   "end": 74,
+   "sha256": "191becdf9fb8698407d957e03ed123d7a02eb67a7630025ef33df178f964a52f"
+  },
+  "class_25_User12_1.avi": {
+   "user": 12,
+   "class": 25,
+   "start": 15,
+   "end": 119,
+   "sha256": "5126cc5afb2705f7fc65bc7dcba19c6e4a5644d0e4d01405be130789dd805244"
+  },
+  "class_25_User13_1.avi": {
+   "user": 13,
+   "class": 25,
+   "start": 16,
+   "end": 51,
+   "sha256": "a81fcc138e72faecc058c5b006057f1947aae93e5c758c17b6213785bb11a564"
+  },
+  "class_25_User14_1.avi": {
+   "user": 14,
+   "class": 25,
+   "start": 23,
+   "end": 119,
+   "sha256": "278a692e2881d8cbf139b5641c4e0099ada997510fbf3d434b31d5ba31bc229b"
+  },
+  "class_25_User15_1.avi": {
+   "user": 15,
+   "class": 25,
+   "start": 23,
+   "end": 80,
+   "sha256": "0ea340670b213932b1001710be4281d47edcc299019526eae7e22c47bcf9c5ae"
+  },
+  "class_25_User16_1.avi": {
+   "user": 16,
+   "class": 25,
+   "start": 24,
+   "end": 119,
+   "sha256": "a3a7db66f72edadf2a181b49a5b8243655002d13b16dc39415d7391dff05cbb4"
+  },
+  "class_25_User17_1.avi": {
+   "user": 17,
+   "class": 25,
+   "start": 22,
+   "end": 119,
+   "sha256": "c09e2b38e124b5b2a8e6404144243276fab3eb6ad651a53cc9f78c46b9f69932"
+  },
+  "class_25_User18_1.avi": {
+   "user": 18,
+   "class": 25,
+   "start": 14,
+   "end": 119,
+   "sha256": "9fc52f0984953138309f4bc62ddda09de27aebab38db03759b311bdd24d572c5"
+  },
+  "class_25_User19_1.avi": {
+   "user": 19,
+   "class": 25,
+   "start": 26,
+   "end": 119,
+   "sha256": "e899df9db86a41d21f3502d15cdce4d16865615f070e33e0d3981856d81d50d3"
+  },
+  "class_25_User1_1.avi": {
+   "user": 1,
+   "class": 25,
+   "start": 18,
+   "end": 119,
+   "sha256": "9c6a6c9995564b56a5c56b3e9c8fdd4c7337f479901d12d8f45f67641fed03fe"
+  },
+  "class_25_User20_1.avi": {
+   "user": 20,
+   "class": 25,
+   "start": 19,
+   "end": 116,
+   "sha256": "c63e20d1879bd75675b3b7d3eb711b40668cd3a05573e6678ee867a1955af596"
+  },
+  "class_25_User21_1.avi": {
+   "user": 21,
+   "class": 25,
+   "start": 1,
+   "end": 119,
+   "sha256": "bd6f991903c4a961bf26ca1773043119269dfad8e1c9b232ca7e1e722060c5ce"
+  },
+  "class_25_User2_1.avi": {
+   "user": 2,
+   "class": 25,
+   "start": 16,
+   "end": 119,
+   "sha256": "1fa66c27ac2b1d77446bcd80bb74d000e5013939b608e5fbaedd2eee7f7f9387"
+  },
+  "class_25_User3_1.avi": {
+   "user": 3,
+   "class": 25,
+   "start": 10,
+   "end": 119,
+   "sha256": "af0ce7b31441909c329dc4df851beb5c95f3dfd5b9d518e89e75b45c34d7826f"
+  },
+  "class_25_User6_1.avi": {
+   "user": 6,
+   "class": 25,
+   "start": 15,
+   "end": 119,
+   "sha256": "8e90808ff33763b61303d9c479b6ff75fea5fd2d4b2236e241925dcec21b4fbc"
+  },
+  "class_25_User7_1.avi": {
+   "user": 7,
+   "class": 25,
+   "start": 29,
+   "end": 117,
+   "sha256": "b838e34528922591ea53dca91f19f715d698c664aae5341c334dc0960d0584ab"
+  },
+  "class_25_User8_1.avi": {
+   "user": 8,
+   "class": 25,
+   "start": 17,
+   "end": 119,
+   "sha256": "77c823a39697fc542148e8cada8f45c468b5bb3467d437db2914182ce0d3173b"
+  },
+  "class_25_User9_1.avi": {
+   "user": 9,
+   "class": 25,
+   "start": 16,
+   "end": 119,
+   "sha256": "d6c3d3edab8a9e0429bcba5c7f431e8d4c0619de7b4bcda5e8a967ad8a03ee1c"
+  }
+ }
+}

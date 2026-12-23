@@ -15,6 +15,7 @@ from .config import Gesture as Settings
 
 NONE, UNKNOWN = "none", "unknown"
 WRIST, MIDDLE_BASE = 0, 9
+THUMB_TIP, INDEX_TIP = 4, 8
 FINGERS = {"thumb": (1, 2, 3, 4), "index": (5, 6, 7, 8), "middle": (9, 10, 11, 12), "ring": (13, 14, 15, 16),
            "little": (17, 18, 19, 20)}  # fmt: skip
 # wanted state of index, middle, ring and little finger. The thumb is not used, its angle is unreliable from the front.
@@ -88,4 +89,6 @@ def recognise(hand: Hand | None, s: Settings, aspect: float) -> Reading:
     confidence = fit[label] * hand.score
     if confidence < s.min_confidence:
         return Reading(UNKNOWN, confidence, "no clear shape", ext)
+    if label == "open hand" and float(np.linalg.norm((p[THUMB_TIP] - p[INDEX_TIP])[:2])) < s.pinch:
+        return Reading(UNKNOWN, confidence, "thumb touches index finger", ext)
     return Reading(label, confidence, "", ext)
