@@ -93,7 +93,7 @@ Every threshold can be changed with a JSON file (`--config`), see [`config.py`](
 
 ```
 pytest -q tests                                     # 52 tests, some need the two models
-python evaluation/freeze.py                         # frozen files unchanged
+python evaluation/freeze.py                         # frozen files unchanged, with the package list of the evaluation
 python evaluation/build_demo.py --check             # recalculates every decision on the demo page
 ```
 

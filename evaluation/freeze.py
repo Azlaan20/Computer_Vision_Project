@@ -18,7 +18,7 @@ FILES = (
     "docs/PROTOCOL_VIDEOS.md",
     "configs/default.json",
     "configs/version_2.json",
-    "requirements-lock.txt",
+    "evaluation/requirements-evaluated.txt",  # requirements-lock.txt of the held-out run; the current one may be newer
     "evaluation/videos.json",
     "evaluation/videos.py",
     "evaluation/evaluate_videos.py",
