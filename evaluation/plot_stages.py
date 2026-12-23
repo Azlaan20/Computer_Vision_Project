@@ -3,7 +3,8 @@
 python evaluation/plot_stages.py --data DIR
 
 Fixed rule: the first development photo (by name) in which the hand is wide enough. For the last column the first
-photo of another sign that is wrongly taken for a gesture. Only the hand is cut out. Photos with part of a face behind the hand are left out by hand (SKIP).
+photo of another sign that is wrongly taken for a gesture. Only the hand is cut out.
+A photo with part of a face behind the hand is left out (SKIP).
 """
 
 from __future__ import annotations
