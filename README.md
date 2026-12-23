@@ -47,6 +47,10 @@ The first version looked good on photos but often failed on videos: its hand tra
 
 These times include reading and drawing the image, but not the camera and the display. This is no real-time guarantee.
 
+<p align="center"><img src="docs/stages.png" width="860" alt="Five hands cut out of photos, above the input, below landmarks and result: one finger, two fingers in darkness, a covered open hand, a refused sign, and three fingers wrongly taken for an open hand"></p>
+
+*Development photos, cut to the hand. HaGRID, CC BY-SA 4.0, landmarks added. The last one is a mistake.*
+
 **One in seven photos of other gestures triggers one of the four gestures.** In the dark, about a third of the hands is not found. All errors: [evaluation](docs/EVALUATION.md#4-errors).
 
 ## Try it
