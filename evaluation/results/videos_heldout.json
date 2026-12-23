@@ -1,0 +1,1800 @@
+{
+ "split": "heldout",
+ "config": "default.json",
+ "single_frame": {
+  "clips": 80,
+  "people": 16,
+  "known_right_share": 0.9103275942993685,
+  "known_right_interval95": [
+   0.8776553166069294,
+   0.9408783895502646
+  ],
+  "known_wrong_share": 0.07038690476190476,
+  "known_never_shown": 0,
+  "known_clips": 48,
+  "delay_median_ms": 0.0,
+  "delay_p95_ms": 343.33333333333366,
+  "other_false_share": 0.005257633374716164,
+  "other_false_interval95": [
+   0.00031887755102040814,
+   0.014013231808441638
+  ],
+  "other_clips_with_a_false_gesture": 5,
+  "other_clips": 32,
+  "changes_per_minute": 13.752956157904306,
+  "by_class": {
+   "11": {
+    "target": "open hand",
+    "right_share": 0.736359126984127,
+    "wrong_share": 0.21116071428571428
+   },
+   "13": {
+    "target": "one finger",
+    "right_share": 1.0,
+    "wrong_share": 0.0
+   },
+   "14": {
+    "target": "two fingers",
+    "right_share": 0.9946236559139785,
+    "wrong_share": 0.0
+   },
+   "15": {
+    "target": null,
+    "right_share": 0.9950284090909091,
+    "wrong_share": 0.004971590909090909
+   },
+   "25": {
+    "target": null,
+    "right_share": 0.9944563241596586,
+    "wrong_share": 0.005543675840341418
+   }
+  }
+ },
+ "stabilised": {
+  "clips": 80,
+  "people": 16,
+  "known_right_share": 0.7687003968253968,
+  "known_right_interval95": [
+   0.7387876157407408,
+   0.7972007275132275
+  ],
+  "known_wrong_share": 0.21532738095238094,
+  "known_never_shown": 2,
+  "known_clips": 48,
+  "delay_median_ms": 100.00000000000011,
+  "delay_p95_ms": 458.3333333333338,
+  "other_false_share": 0.009274760301322744,
+  "other_false_interval95": [
+   0.0024832105412240075,
+   0.018591167390219338
+  ],
+  "other_clips_with_a_false_gesture": 8,
+  "other_clips": 32,
+  "changes_per_minute": 9.16863743860287,
+  "by_class": {
+   "11": {
+    "target": "open hand",
+    "right_share": 0.3061011904761905,
+    "wrong_share": 0.6459821428571428
+   },
+   "13": {
+    "target": "one finger",
+    "right_share": 1.0,
+    "wrong_share": 0.0
+   },
+   "14": {
+    "target": "two fingers",
+    "right_share": 1.0,
+    "wrong_share": 0.0
+   },
+   "15": {
+    "target": null,
+    "right_share": 0.9943181818181819,
+    "wrong_share": 0.005681818181818182
+   },
+   "25": {
+    "target": null,
+    "right_share": 0.9871322975791728,
+    "wrong_share": 0.012867702420827305
+   }
+  }
+ },
+ "clips": [
+  {
+   "user": 10,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 5,
+    "right": 5,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 133.33333333333348
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 5,
+    "right": 2,
+    "wrong": 3,
+    "changes": 1,
+    "delay_ms": 266.66666666666697
+   }
+  },
+  {
+   "user": 11,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 7,
+    "right": 3,
+    "wrong": 1,
+    "changes": 2,
+    "delay_ms": 200.00000000000023
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 7,
+    "right": 0,
+    "wrong": 7,
+    "changes": 0,
+    "delay_ms": null
+   }
+  },
+  {
+   "user": 12,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 9,
+    "right": 7,
+    "wrong": 1,
+    "changes": 2,
+    "delay_ms": 233.3333333333336
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 9,
+    "right": 4,
+    "wrong": 5,
+    "changes": 1,
+    "delay_ms": 333.3333333333337
+   }
+  },
+  {
+   "user": 13,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 9,
+    "right": 8,
+    "wrong": 1,
+    "changes": 1,
+    "delay_ms": 200.00000000000023
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 9,
+    "right": 4,
+    "wrong": 5,
+    "changes": 1,
+    "delay_ms": 333.3333333333337
+   }
+  },
+  {
+   "user": 14,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 10,
+    "right": 8,
+    "wrong": 2,
+    "changes": 1,
+    "delay_ms": 233.3333333333336
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 10,
+    "right": 4,
+    "wrong": 6,
+    "changes": 1,
+    "delay_ms": 366.6666666666671
+   }
+  },
+  {
+   "user": 15,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 7,
+    "right": 7,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 133.33333333333348
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 7,
+    "right": 4,
+    "wrong": 3,
+    "changes": 1,
+    "delay_ms": 266.66666666666697
+   }
+  },
+  {
+   "user": 16,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 10,
+    "right": 6,
+    "wrong": 3,
+    "changes": 2,
+    "delay_ms": 300.00000000000034
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 10,
+    "right": 2,
+    "wrong": 3,
+    "changes": 2,
+    "delay_ms": 433.3333333333338
+   }
+  },
+  {
+   "user": 17,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 15,
+    "right": 8,
+    "wrong": 7,
+    "changes": 1,
+    "delay_ms": 400.00000000000045
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 15,
+    "right": 4,
+    "wrong": 11,
+    "changes": 1,
+    "delay_ms": 533.3333333333339
+   }
+  },
+  {
+   "user": 18,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 9,
+    "right": 8,
+    "wrong": 1,
+    "changes": 1,
+    "delay_ms": 200.00000000000023
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 9,
+    "right": 4,
+    "wrong": 5,
+    "changes": 1,
+    "delay_ms": 333.3333333333337
+   }
+  },
+  {
+   "user": 19,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 15,
+    "right": 9,
+    "wrong": 6,
+    "changes": 1,
+    "delay_ms": 366.6666666666671
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 15,
+    "right": 5,
+    "wrong": 10,
+    "changes": 1,
+    "delay_ms": 500.00000000000057
+   }
+  },
+  {
+   "user": 20,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 10,
+    "right": 4,
+    "wrong": 5,
+    "changes": 2,
+    "delay_ms": 366.6666666666671
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 10,
+    "right": 1,
+    "wrong": 9,
+    "changes": 1,
+    "delay_ms": 466.6666666666672
+   }
+  },
+  {
+   "user": 21,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 15,
+    "right": 12,
+    "wrong": 3,
+    "changes": 2,
+    "delay_ms": 266.66666666666697
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 15,
+    "right": 8,
+    "wrong": 6,
+    "changes": 2,
+    "delay_ms": 400.00000000000045
+   }
+  },
+  {
+   "user": 6,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 10,
+    "right": 6,
+    "wrong": 3,
+    "changes": 2,
+    "delay_ms": 300.00000000000034
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 10,
+    "right": 2,
+    "wrong": 6,
+    "changes": 2,
+    "delay_ms": 433.3333333333338
+   }
+  },
+  {
+   "user": 7,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 7,
+    "right": 5,
+    "wrong": 2,
+    "changes": 1,
+    "delay_ms": 233.3333333333336
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 7,
+    "right": 1,
+    "wrong": 6,
+    "changes": 1,
+    "delay_ms": 366.6666666666671
+   }
+  },
+  {
+   "user": 8,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 4,
+    "right": 4,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 166.66666666666686
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 4,
+    "right": 0,
+    "wrong": 4,
+    "changes": 0,
+    "delay_ms": null
+   }
+  },
+  {
+   "user": 9,
+   "class": 11,
+   "target": "open hand",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 12,
+    "right": 9,
+    "wrong": 3,
+    "changes": 1,
+    "delay_ms": 266.66666666666697
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 12,
+    "right": 5,
+    "wrong": 7,
+    "changes": 1,
+    "delay_ms": 400.00000000000045
+   }
+  },
+  {
+   "user": 10,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 59,
+    "right": 59,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 59,
+    "right": 59,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 66.66666666666674
+   }
+  },
+  {
+   "user": 11,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 17,
+    "right": 17,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 17,
+    "right": 17,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 12,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 102,
+    "right": 102,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 102,
+    "right": 102,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 133.33333333333348
+   }
+  },
+  {
+   "user": 13,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 33,
+    "right": 33,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 33,
+    "right": 33,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 14,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 91,
+    "right": 91,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 91,
+    "right": 91,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 166.66666666666686
+   }
+  },
+  {
+   "user": 15,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 86,
+    "right": 86,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 86,
+    "right": 86,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 16,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 87,
+    "right": 87,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 87,
+    "right": 87,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 17,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 90,
+    "right": 90,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 90,
+    "right": 90,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 66.66666666666674
+   }
+  },
+  {
+   "user": 18,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   }
+  },
+  {
+   "user": 19,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   }
+  },
+  {
+   "user": 20,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 89,
+    "right": 89,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 89,
+    "right": 89,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 166.66666666666686
+   }
+  },
+  {
+   "user": 21,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   }
+  },
+  {
+   "user": 6,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 95,
+    "right": 95,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 95,
+    "right": 95,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 7,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 85,
+    "right": 85,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 85,
+    "right": 85,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 8,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 91,
+    "right": 91,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 91,
+    "right": 91,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 166.66666666666686
+   }
+  },
+  {
+   "user": 9,
+   "class": 13,
+   "target": "one finger",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 74,
+    "right": 74,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 74,
+    "right": 74,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 66.66666666666674
+   }
+  },
+  {
+   "user": 10,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 66,
+    "right": 66,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 66,
+    "right": 66,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 11,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 44,
+    "right": 44,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 44,
+    "right": 44,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 12,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 98,
+    "right": 98,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 98,
+    "right": 98,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 100.00000000000011
+   }
+  },
+  {
+   "user": 13,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 96,
+    "right": 96,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 96,
+    "right": 96,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 66.66666666666674
+   }
+  },
+  {
+   "user": 14,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 93,
+    "right": 93,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 93,
+    "right": 93,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 66.66666666666674
+   }
+  },
+  {
+   "user": 15,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 91,
+    "right": 91,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 91,
+    "right": 91,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 66.66666666666674
+   }
+  },
+  {
+   "user": 16,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 133.33333333333348
+   }
+  },
+  {
+   "user": 17,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 93,
+    "right": 85,
+    "wrong": 0,
+    "changes": 11,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 93,
+    "right": 93,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 18,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 96,
+    "right": 96,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 96,
+    "right": 96,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   }
+  },
+  {
+   "user": 19,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 70,
+    "right": 70,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 70,
+    "right": 70,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 100.00000000000011
+   }
+  },
+  {
+   "user": 20,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 81,
+    "right": 81,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 81,
+    "right": 81,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 133.33333333333348
+   }
+  },
+  {
+   "user": 21,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   }
+  },
+  {
+   "user": 6,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 98,
+    "right": 98,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 98,
+    "right": 98,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   }
+  },
+  {
+   "user": 7,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 49,
+    "right": 49,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 49,
+    "right": 49,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 33.33333333333337
+   }
+  },
+  {
+   "user": 8,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 91,
+    "right": 91,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 91,
+    "right": 91,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 133.33333333333348
+   }
+  },
+  {
+   "user": 9,
+   "class": 14,
+   "target": "two fingers",
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 83,
+    "right": 83,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 0.0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 83,
+    "right": 83,
+    "wrong": 0,
+    "changes": 0,
+    "delay_ms": 133.33333333333348
+   }
+  },
+  {
+   "user": 10,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 86,
+    "right": 86,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 86,
+    "right": 86,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 11,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 31,
+    "right": 31,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 31,
+    "right": 31,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 12,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 102,
+    "right": 102,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 102,
+    "right": 102,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 13,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 30,
+    "right": 30,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 30,
+    "right": 30,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 14,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 15,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 89,
+    "right": 89,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 89,
+    "right": 89,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 16,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 89,
+    "right": 89,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 89,
+    "right": 89,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 17,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 88,
+    "right": 81,
+    "wrong": 7,
+    "changes": 7
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 88,
+    "right": 80,
+    "wrong": 8,
+    "changes": 3
+   }
+  },
+  {
+   "user": 18,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 106,
+    "right": 106,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 106,
+    "right": 106,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 19,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 87,
+    "right": 87,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 87,
+    "right": 87,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 20,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 21,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 6,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 96,
+    "right": 96,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 96,
+    "right": 96,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 7,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 79,
+    "right": 79,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 79,
+    "right": 79,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 8,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 83,
+    "right": 83,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 83,
+    "right": 83,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 9,
+   "class": 15,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 68,
+    "right": 68,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 68,
+    "right": 68,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 10,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 76,
+    "right": 75,
+    "wrong": 1,
+    "changes": 2
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 76,
+    "right": 75,
+    "wrong": 1,
+    "changes": 1
+   }
+  },
+  {
+   "user": 11,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 57,
+    "right": 57,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 57,
+    "right": 57,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 12,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 99,
+    "right": 99,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 99,
+    "right": 99,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 13,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 30,
+    "right": 30,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 30,
+    "right": 30,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 14,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 91,
+    "right": 90,
+    "wrong": 1,
+    "changes": 1
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 91,
+    "right": 87,
+    "wrong": 4,
+    "changes": 1
+   }
+  },
+  {
+   "user": 15,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 52,
+    "right": 52,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 52,
+    "right": 52,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 16,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 90,
+    "right": 90,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 90,
+    "right": 88,
+    "wrong": 2,
+    "changes": 1
+   }
+  },
+  {
+   "user": 17,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 92,
+    "right": 87,
+    "wrong": 5,
+    "changes": 1
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 92,
+    "right": 88,
+    "wrong": 4,
+    "changes": 2
+   }
+  },
+  {
+   "user": 18,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 100,
+    "right": 100,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 100,
+    "right": 100,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 19,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 88,
+    "right": 88,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 20,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 92,
+    "right": 92,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 92,
+    "right": 90,
+    "wrong": 2,
+    "changes": 1
+   }
+  },
+  {
+   "user": 21,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 113,
+    "right": 113,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 6,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 99,
+    "right": 99,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 99,
+    "right": 99,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 7,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 83,
+    "right": 83,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 83,
+    "right": 83,
+    "wrong": 0,
+    "changes": 0
+   }
+  },
+  {
+   "user": 8,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 97,
+    "right": 97,
+    "wrong": 0,
+    "changes": 0
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 97,
+    "right": 96,
+    "wrong": 1,
+    "changes": 1
+   }
+  },
+  {
+   "user": 9,
+   "class": 25,
+   "target": null,
+   "fps": 30.0,
+   "single_frame": {
+    "frames": 120,
+    "held": 98,
+    "right": 97,
+    "wrong": 1,
+    "changes": 1
+   },
+   "stabilised": {
+    "frames": 120,
+    "held": 98,
+    "right": 93,
+    "wrong": 5,
+    "changes": 1
+   }
+  }
+ ]
+}
