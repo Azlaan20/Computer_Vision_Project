@@ -8,7 +8,7 @@ A small vision chain in Python: webcam or video → hand landmarks → gesture w
 
 <p align="center"><img src="docs/replay.webp" width="760" alt="Hand landmarks of an open hand in a recorded video, and bars comparing truth, single frames and stabilised output"></p>
 
-*A real photo with simulated movement. Landmarks from HaGRID photos, CC BY-SA 4.0.*
+*Replay of a recorded video: first still "fist", then "open hand", after the temporal step a little later. Video: Porcu et al., CC BY 4.0.*
 
 > **Two parts.** The coursework of 2025 (body pose, relative depth, SIFT) by **Azlaan Ranjha and Adnan Sami** is described in [COURSEWORK_2025.md](docs/COURSEWORK_2025.md). The hand gesture chain in `perception/` and its evaluation were added in December 2026.
 
