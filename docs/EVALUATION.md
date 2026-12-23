@@ -1,5 +1,35 @@
 # Evaluation of the hand gestures
 
+**Section 0 is about version 1.1 on recorded videos. Sections 1 to 5 describe version 1.0 on photos and simulated clips, unchanged.**
+
+## 0. Recorded videos of 16 people
+
+[Protocol](PROTOCOL_VIDEOS.md), frozen before a held-out clip was opened (`configs/freeze_videos.json`), each setting scored once. **All 7 limits met.**
+
+| | Held out, 16 people, 80 clips | Version 1.0 settings | **Version 1.1** | Limit |
+|---|---|---|---|---|
+| V1 | known gestures, right frames, single frame | 0.67 (0.52 to 0.81) | **0.91** (0.88 to 0.94) | 0.75 |
+| V2 | the same after the temporal step | 0.48 (0.35 to 0.61) | **0.77** (0.74 to 0.80) | 0.60 |
+| V3 | gestures never shown, of 48 | 9 | **2** | 5 |
+| V4 | other signs: frames with a false gesture | 0.25 | **0.009** | 0.15 |
+| V5 | changes per minute | 17 | **9** | 30 |
+| V6 | median delay | 167 ms | **100 ms** | 400 ms |
+| V7 | not worse than before in V1 and V2 | | **yes** | |
+
+| Right frames | One finger | Two fingers | Open hand | Other sign A | Other sign B |
+|---|---|---|---|---|---|
+| Version 1.0, single frame | 0.62 | 0.62 | 0.77 | 0.90 | 0.60 |
+| **Version 1.1, single frame** | **1.00** | **0.99** | 0.74 | **1.00** | **0.99** |
+| Version 1.0, temporal step | 0.61 | 0.63 | 0.21 | 0.93 | 0.57 |
+| **Version 1.1, temporal step** | **1.00** | **1.00** | 0.31 | **0.99** | **0.99** |
+
+- **The photos had hidden a real fault.** On photos version 1.0 reached 0.87. On videos it was wrong in half of the shown frames, because the hand tracker kept an old finger position.
+- **The open hand is the weak spot.** These clips show a fist that opens. The open hand is scored for only about ten frames, a third of a second. The temporal step still shows the fist in most of them, and in 2 of 16 clips it never shows the open hand. In single frames there is no gain either (0.77 before, 0.74 now).
+- **What helps here costs something elsewhere:** the shorter memory of 200 ms reacts faster, but bridges shorter disturbances. Section 6 repeats the old tests.
+- The clips come from one room and one camera, with the hand clearly visible. That is easier than daily life.
+
+![Right frames per gesture before and now](videos.png)
+
 Definitions and limits: [PROTOCOL.md](PROTOCOL.md), committed before the held-out part was used. Each held-out run was made once. Raw numbers: `evaluation/results/`.
 
 **All 10 limits were met.** That does not make the program good everywhere: one in seven other gestures is taken for one of the four, the temporal step brings no clear gain in calm clips, and movement was only simulated.
@@ -89,7 +119,7 @@ The temporal step removes most of the flicker and bridges short disturbances. Th
 |---|---|
 | The rules work on new people in single photos | 1,129 held-out people |
 | The temporal step removes flicker | clips with **simulated** movement |
-| It works in a live video with natural movement | **not measured**. A webcam mode exists, but there is no labelled video |
+| It works in a video with natural movement | 16 held-out people in one room, section 0. Version 1.0 did not. A live camera with the user was not scored |
 | It works in real darkness and behind real objects | **not shown**, both are simulated |
 | Four gestures are enough to control something safely | **not shown**. One in seven photos of other gestures triggers one |
 

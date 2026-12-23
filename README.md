@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Azlaan20/Computer_Vision_Project/actions/workflows/python-app.yml/badge.svg)](https://github.com/Azlaan20/Computer_Vision_Project/actions/workflows/python-app.yml)
 
-A small vision chain in Python: webcam or video → hand landmarks → gesture with a confidence → temporal step against flicker, plus relative depth and feature matching. It runs on the CPU and also without a camera. The gestures were tested on 1,859 photos of 1,129 people whom the program had never seen.
+A small vision chain in Python: webcam or video → hand landmarks → gesture with a confidence → temporal step against flicker, plus relative depth and feature matching. It runs on the CPU and also without a camera. The gestures were tested on videos of 16 people and photos of 1,129 people whom the program had never seen.
 
 **[Open the replay in the browser](https://azlaan20.github.io/Computer_Vision_Project/)** (calculated in advance, no camera needed) · [Evaluation](docs/EVALUATION.md) · [Method](docs/METHODOLOGY.md)
 
@@ -14,7 +14,19 @@ A small vision chain in Python: webcam or video → hand landmarks → gesture w
 
 ## Results
 
-Code, settings and ten limits were [fixed before the test](docs/PROTOCOL.md). Every held-out set was scored once.
+**Videos of 16 people, 80 clips.** [Limits fixed before the test](docs/PROTOCOL_VIDEOS.md), scored once, all seven met.
+
+| Right frames | Version 1.0 | **Version 1.1** | Limit |
+|---|---|---|---|
+| Single frame, three known gestures | 67 % | **91 %** | 75 % |
+| After the temporal step | 48 % | **77 %** | 60 % |
+| Other signs taken for a gesture (frames, after the temporal step) | 25 % | **0.9 %** | 15 % |
+
+<p align="center"><img src="docs/videos.png" width="760" alt="Right frames per gesture before and now, for single frames and after the temporal step"></p>
+
+The first version looked good on photos but often failed on videos: its hand tracker kept an old finger position. Now the hand is searched in every frame. **A gesture shown for only a third of a second is still mostly lost** in the temporal step (open hand: 31 %).
+
+**Photos and simulated clips, version 1.0.** Code, settings and ten limits were [fixed before the test](docs/PROTOCOL.md). Every held-out set was scored once.
 
 | Held-out test | First settings | **Final settings** | Limit |
 |---|---|---|---|
@@ -69,12 +81,12 @@ python evaluation/freeze.py                         # frozen files unchanged
 python evaluation/build_demo.py --check             # recalculates every decision on the demo page
 ```
 
-The complete evaluation is described in the [protocol](docs/PROTOCOL.md).
+The complete evaluation is described in the protocols for [photos](docs/PROTOCOL.md) and [videos](docs/PROTOCOL_VIDEOS.md).
 
 ## Limitations
 
 - Four gestures of one hand, facing the camera. The thumb is ignored. With two hands in the image, the program may take the wrong one.
-- **Movement was tested with simulated clips made from photos, not with real videos.** A suitable public video data set could not be downloaded.
+- The videos come from one room and one camera, 4 s each, one hand. A gesture has to be held for about half a second to be shown reliably.
 - Darkness and covering are simulated too.
 - The hand model was made by Google and may have been trained on similar pictures. Only the rules after it are new here.
 - Relative depth has no unit and is not a distance.
@@ -84,6 +96,6 @@ The complete evaluation is described in the [protocol](docs/PROTOCOL.md).
 
 [Method](docs/METHODOLOGY.md) · [Protocol](docs/PROTOCOL.md) · [Evaluation](docs/EVALUATION.md) · [Coursework 2025](docs/COURSEWORK_2025.md) · [Security](SECURITY.md)
 
-**No licence has been chosen yet,** because the coursework has two authors. Please ask before reusing the code. Photos: [HaGRID](https://github.com/hukenovs/hagrid) and its [sample by C. Mills](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p), CC BY-SA 4.0. They are not in this repository. The landmarks in `site/data.json` and the list in `evaluation/photos_manifest.json` come from them and are under the same licence.
+**No licence has been chosen yet,** because the coursework has two authors. Please ask before reusing the code. Photos: [HaGRID](https://github.com/hukenovs/hagrid) and its [sample by C. Mills](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p), CC BY-SA 4.0. They are not in this repository. The landmarks in `site/data.json` and the list in `evaluation/photos_manifest.json` come from them and are under the same licence. Videos: S. Porcu, A. Floris, L. Atzori, [Dataset for Dynamic Hand Gesture Recognition Systems](https://zenodo.org/records/16040322), doi:10.21227/43mn-bb52, CC BY 4.0, not in this repository.
 
 Developed with AI-assisted programming tools.
