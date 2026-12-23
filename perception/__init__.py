@@ -4,4 +4,4 @@ capture -> inference -> gestures -> temporal -> overlay. Each step has its own m
 of the step before it. ``replay`` runs the chain without a camera.
 """
 
-__version__ = "1.1.0"
+__version__ = "2.1.0"

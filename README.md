@@ -16,7 +16,7 @@ A small vision chain in Python: webcam or video → hand landmarks → gesture w
 
 **Videos of 16 people, 80 clips.** [Limits fixed before the test](docs/PROTOCOL_VIDEOS.md), scored once, all seven met.
 
-| Right frames | Version 1.0 | **Version 1.1** | Limit |
+| Right frames | Version 2.0 | **Version 2.1** | Limit |
 |---|---|---|---|
 | Single frame, three known gestures | 67 % | **91 %** | 75 % |
 | After the temporal step | 48 % | **77 %** | 60 % |
@@ -26,7 +26,7 @@ A small vision chain in Python: webcam or video → hand landmarks → gesture w
 
 The first version looked good on photos but often failed on videos: its hand tracker kept an old finger position. Now the hand is searched in every frame. **A gesture shown for only a third of a second is still mostly lost** in the temporal step (open hand: 31 %).
 
-**Photos and simulated clips, version 1.0.** Code, settings and ten limits were [fixed before the test](docs/PROTOCOL.md). Every held-out set was scored once.
+**Photos and simulated clips, version 2.0.** Code, settings and ten limits were [fixed before the test](docs/PROTOCOL.md). Every held-out set was scored once.
 
 | Held-out test | First settings | **Final settings** | Limit |
 |---|---|---|---|

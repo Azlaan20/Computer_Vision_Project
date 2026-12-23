@@ -37,8 +37,8 @@ def main() -> None:
         ax.set_yticks([i + 0.18 for i in range(len(NAMES))], NAMES.values())
         ax.tick_params(axis="y", length=0)
     axes[0].invert_yaxis()
-    axes[1].legend(frameon=False, loc="lower right", bbox_to_anchor=(1.02, 1.0), ncols=2)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, loc="upper right", ncols=2)
     fig.savefig(ROOT / "docs" / "videos.png")
 
 

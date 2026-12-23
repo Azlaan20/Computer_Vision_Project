@@ -37,7 +37,7 @@ No usable hand gives "none" and a reason: no hand, low hand score, hand too smal
 
 ## Temporal step
 
-Every frame has one vote for 200 ms (300 ms in version 1.0). A gesture is shown with at least 3 votes and a share of 60 %, and ends below 40 %. If the hand disappears, the gesture is held for 250 ms. The price is a delay, which is measured.
+Every frame has one vote for 200 ms (300 ms in version 2.0). A gesture is shown with at least 3 votes and a share of 60 %, and ends below 40 %. If the hand disappears, the gesture is held for 250 ms. The price is a delay, which is measured.
 
 ## Relative depth
 

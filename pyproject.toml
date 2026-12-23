@@ -1,6 +1,6 @@
 [project]
 name = "perception"
-version = "1.1.0"
+version = "2.1.0"
 description = "Hand gestures, relative depth and feature matching on the CPU, with offline replay"
 requires-python = ">=3.11,<3.13"
 dependencies = ["mediapipe==1.4.0", "opencv-contrib-python==4.11.0.86", "numpy==2.4.6", "onnxruntime==1.32.0"]
