@@ -6,7 +6,7 @@ A small vision chain in Python: webcam or video → hand landmarks → gesture w
 
 **[Open the replay in the browser](https://azlaan20.github.io/Computer_Vision_Project/)** (calculated in advance, no camera needed) · [Evaluation](docs/EVALUATION.md) · [Method](docs/METHODOLOGY.md)
 
-<p align="center"><img src="docs/replay.webp" width="760" alt="Hand landmarks with one straight finger, and bars comparing truth, single frames and stabilised output"></p>
+<p align="center"><img src="docs/replay.webp" width="760" alt="Hand landmarks of an open hand in a recorded video, and bars comparing truth, single frames and stabilised output"></p>
 
 *A real photo with simulated movement. Landmarks from HaGRID photos, CC BY-SA 4.0.*
 

@@ -7,13 +7,13 @@
 <meta name="description" content="Offline replay of hand landmarks with gesture, confidence and temporal stabilisation. Calculated in advance, no camera is used.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
   <header>
     <h1>Hand gesture replay</h1>
-    <p class="notice"><strong>Offline replay, calculated in advance.</strong> The hands come from real photos, the movement and the disturbances are simulated. This page does not use your camera. The photos are not shown, only the landmarks found in them.</p>
+    <p class="notice"><strong>Offline replay, calculated in advance.</strong> The first five clips are recorded videos of a person. In the others the hands come from real photos and the movement is simulated. This page does not use your camera. The pictures are not shown, only the landmarks found in them.</p>
   </header>
 
   <div class="tabs" id="cases" role="group" aria-label="Clip"></div>
@@ -39,6 +39,7 @@
       <span class="key"><i style="background:var(--hit)"></i> right</span>
       <span class="key"><i style="background:var(--bad)"></i> wrong gesture</span>
       <span class="key"><i style="background:var(--line)"></i> no gesture reported</span>
+      <span class="key"><i style="background:var(--idle)"></i> not scored</span>
     </figcaption>
   </figure>
 
@@ -47,8 +48,8 @@
     <ul>
       <li>The temporal step needs votes from several frames. It hides short errors, but a new gesture appears later.</li>
       <li>When the hand is hidden, a gesture is held for 0.25 s and then dropped.</li>
-      <li>The clips were chosen by a fixed rule: the best, the middle and the worst of 12 calm and of 12 disturbed clips. The worst ones are failures, shown on purpose.</li>
-      <li>These are development data. The scored result on other people is in the <a href="https://github.com/Azlaan20/Computer_Vision_Project#results">README</a>.</li>
+      <li>The videos are all five signs of the first person in the development part. The simulated clips were chosen by a fixed rule: the best, the middle and the worst of 12 calm and of 12 disturbed clips. The worst ones are failures, shown on purpose.</li>
+      <li>These are development data. On videos of 16 other people single frames were right in 91 % of the time and the stabilised result in 77 %. An open hand shown only briefly is often missed. All results are in the <a href="https://github.com/Azlaan20/Computer_Vision_Project#results">README</a>.</li>
     </ul>
     <table id="table"><thead><tr><th>Clip</th><th>Right, single frame</th><th>Right, stabilised</th><th>Changes, single frame</th><th>Changes, stabilised</th></tr></thead><tbody></tbody></table>
   </section>
@@ -66,9 +67,10 @@
 
   <footer>
     <p>Landmarks calculated from photos of <a href="https://github.com/hukenovs/hagrid">HaGRID</a> (A. Kapitanov, K. Kvanchiani, A. Nagaev, R. Kraynov, A. Makhliarchuk), <a href="https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p">sample by C. Mills</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The file <a href="data.json">data.json</a> is under the same licence.
+    Videos: S. Porcu, A. Floris, L. Atzori, <a href="https://zenodo.org/records/16040322">Dataset for Dynamic Hand Gesture Recognition Systems</a>, CC BY 4.0.
     Code: <a href="https://github.com/Azlaan20/Computer_Vision_Project">github.com/Azlaan20/Computer_Vision_Project</a></p>
   </footer>
 </main>
-<script src="demo.js?v=1"></script>
+<script src="demo.js?v=2"></script>
 </body>
 </html>

@@ -5,7 +5,10 @@ const GESTURES = ["one finger", "two fingers", "open hand", "fist"];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let data, current, t = 0, playing = false, last = 0;
 
-const name = (c) => `${c.disturbed ? "Disturbed" : "Calm"}, ${c.rank}`;
+const name = (c) => (c.real ? `Video: ${c.sign}` : `${c.disturbed ? "Disturbed" : "Calm"}, ${c.rank}`);
+const fps = () => current.fps ?? data.fps;
+// Outside the labelled part of a video the hand is still moving, nothing is scored there
+const inside = (i) => !current.held || (i >= current.held[0] && i < current.held[1]);
 const colour = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const shown = (label) => (GESTURES.includes(label) ? label : null);
 
@@ -18,8 +21,11 @@ function setPlaying(on) {
 function choose(i) {
   current = data.clips[i];
   t = 0;
+  $("position").max = current.frames.length - 1;
   document.querySelectorAll("#cases button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-  $("origin").textContent = (current.disturbed
+  $("origin").textContent = current.real
+    ? `Recorded video, real movement of one person. The pale parts of the bars are outside the labelled gesture and are not scored.${current.truth[0] ? "" : " This sign is none of the four gestures, so nothing should be named."}`
+    : (current.disturbed
     ? "Real photos, simulated movement, with short bursts of darkness, blur or a covered image. "
     : "Real photos, simulated movement. ") + "No gesture, gesture A, gesture B, no gesture.";
   draw();
@@ -35,10 +41,10 @@ function hand(g, at, box, line, dot) {
 }
 
 function draw() {
-  const k = Math.min(Math.floor(t * data.fps), current.frames.length - 1);
+  const k = Math.min(Math.floor(t * fps()), current.frames.length - 1), size = current.size ?? data.size;
   const [label, confidence, reason] = current.plain[k], [stable, state] = current.stable[k];
   $("position").value = k;
-  $("truth").textContent = current.truth[k] ?? "none";
+  $("truth").textContent = current.real ? (inside(k) ? current.sign : "hand is moving") : current.truth[k] ?? "none";
   $("plain").textContent = label;
   $("confidence").textContent = shown(label) || label === "unknown" ? confidence.toFixed(2) : reason || "–";
   $("stable").textContent = stable;
@@ -49,7 +55,7 @@ function draw() {
   g.scale(ratio, ratio);
   g.clearRect(0, 0, W, H);
   // left: the whole image, right: the hand enlarged
-  const h = H - 130, w = (h * data.size[0]) / data.size[1], gap = 24, side = Math.min(h, W - w - gap), p = current.frames[k].p;
+  const h = H - 130, w = (h * size[0]) / size[1], gap = 24, side = Math.min(h, W - w - gap), p = current.frames[k].p;
   const x0 = (W - w - gap - side) / 2, x1 = x0 + w + gap;
   g.strokeStyle = colour("--line");
   g.strokeRect(x0, 8, w, h);
@@ -73,10 +79,11 @@ function draw() {
     const y = H - 104 + r * 32;
     g.fillStyle = colour("--muted"); g.fillText(title, 0, y + 15);
     values.forEach((v, i) => {
-      g.fillStyle = colour(v === null ? "--line" : r === 0 || v === current.truth[i] ? "--hit" : "--bad");
+      const wanted = inside(i) ? current.truth[i] : undefined;
+      g.fillStyle = colour(wanted === undefined ? "--idle" : v === null ? "--line" : r === 0 || v === wanted ? "--hit" : "--bad");
       g.fillRect(left + i * bw, y, bw + 0.5, 20);
     });
-    if (r === 0) for (const [i, v] of values.entries()) if (v && v !== values[i - 1]) {
+    if (r === 0) for (const [i, v] of values.entries()) if (v && (current.held ? i === current.held[0] : v !== values[i - 1])) {
       g.fillStyle = colour("--bg"); g.fillText(v, left + i * bw + 6, y + 15, 45 * bw - 10);
     }
   });
@@ -88,7 +95,7 @@ function step(now) {
   if (!playing) return;
   t += (Math.max(0, now - last) / 1000) * Number($("speed").value);
   last = now;
-  if (t * data.fps >= current.frames.length) t = 0;
+  if (t * fps() >= current.frames.length) t = 0;
   draw();
   requestAnimationFrame(step);
 }
@@ -104,7 +111,7 @@ async function start() {
     [name(c), share(s.single_frame), share(s.stabilised), s.single_frame.changes, s.stabilised.changes].forEach((v) => (row.insertCell().textContent = v));
   });
   $("play").addEventListener("click", () => setPlaying(!playing));
-  $("position").addEventListener("input", (e) => { setPlaying(false); t = (Number(e.target.value) + 0.01) / data.fps; draw(); });
+  $("position").addEventListener("input", (e) => { setPlaying(false); t = (Number(e.target.value) + 0.01) / fps(); draw(); });
   addEventListener("resize", draw);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
   choose(0);

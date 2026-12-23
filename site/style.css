@@ -1,12 +1,12 @@
 :root {
   color-scheme: light dark;
   --bg: #fbfcfd; --panel: #eef1f3; --ink: #15181b; --muted: #55606b; --line: #c9d1d8;
-  --signal: #15181b; --ref: #55606b; --hit: #0068a8; --bad: #b84a00; --gap: rgba(184, 74, 0, 0.14);
+  --signal: #15181b; --ref: #55606b; --hit: #0068a8; --bad: #b84a00; --gap: rgba(184, 74, 0, 0.14); --idle: #edf0f2;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #16191d; --panel: #20252b; --ink: #e6e9ec; --muted: #a3adb7; --line: #363c45;
-    --signal: #e6e9ec; --ref: #a3adb7; --hit: #5cb3ee; --bad: #ff9a52; --gap: rgba(255, 154, 82, 0.16);
+    --signal: #e6e9ec; --ref: #a3adb7; --hit: #5cb3ee; --bad: #ff9a52; --gap: rgba(255, 154, 82, 0.16); --idle: #22272d;
   }
 }
 * { box-sizing: border-box; }
@@ -41,3 +41,4 @@ footer { margin-top: 2rem; font-size: 0.875rem; color: var(--muted); }
 td:nth-child(n + 2), th:nth-child(n + 2) { text-align: right; font-variant-numeric: tabular-nums; }
 img { display: block; max-width: 100%; border-radius: 6px; }
 .key i { width: 14px; height: 14px; border-radius: 3px; }
+@media (max-width: 600px) { #table { display: block; overflow-x: auto; } }
