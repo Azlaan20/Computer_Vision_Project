@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import cv2
@@ -16,6 +17,8 @@ from perception.overlay import draw
 from perception.temporal import Stabiliser
 
 S = Gesture()
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def make_hand(shape="open hand", score=0.95, centre=(0.5, 0.6), size=0.2, angle=0.0, aspect=4 / 3) -> Hand:
@@ -207,6 +210,42 @@ def test_feature_matching_finds_a_known_shift():
     assert len(blank.pairs) == 0
 
 
+@pytest.mark.parametrize(("angle", "scale"), [(0, 0.8), (15, 1.0), (30, 1.25), (180, 1.0)])
+def test_feature_matching_follows_rotation_and_scale(angle, scale):
+    image = cv2.imread(str(ROOT / "evaluation" / "still_source.jpg"))
+    h, w = image.shape[:2]
+    move = cv2.getRotationMatrix2D((w / 2, h / 2), angle, scale)
+    m = FeatureMatcher()
+    m.update(image)
+    r = m.update(cv2.warpAffine(image, move, (w, h)))
+    before, now = r.pairs[r.inliers][:, :2], r.pairs[r.inliers][:, 2:]
+    assert len(now) > 40
+    error = np.linalg.norm(before @ move[:, :2].T + move[:, 2] - now, axis=1)
+    assert np.median(error) < 2
+    assert np.percentile(error, 95) < 5
+
+
+def test_feature_matching_rejects_a_part_that_moves_differently():
+    image = cv2.imread(str(ROOT / "evaluation" / "still_source.jpg"))
+    _h, w = image.shape[:2]
+    moved = image.copy()
+    moved[:, w // 2 :] = np.roll(image, 25, axis=0)[:, w // 2 :]  # the right half slides down, the left half stays
+    m = FeatureMatcher()
+    m.update(image)
+    r = m.update(moved)
+    shift = np.linalg.norm(r.pairs[r.inliers][:, 2:] - r.pairs[r.inliers][:, :2], axis=1)
+    assert 0 < r.inliers.sum() < len(r.pairs)
+    assert max((shift < 5).mean(), (abs(shift - 25) < 5).mean()) > 0.95  # one movement, not a mixture
+
+
+def test_feature_matching_finds_nothing_common_in_noise():
+    rng = np.random.default_rng(1)
+    m = FeatureMatcher()
+    m.update(rng.integers(0, 255, (240, 320, 3), np.uint8))
+    r = m.update(rng.integers(0, 255, (240, 320, 3), np.uint8))
+    assert r.inliers.sum() < 10
+
+
 # --- chain
 
 
@@ -321,6 +360,17 @@ def test_real_models_load_and_find_no_hand_in_noise():
     d = inference.DepthEstimator().estimate(picture())
     assert d.shape == (240, 320)
     assert (d.min(), d.max()) == (0, 1)
+
+
+@pytest.mark.skipif(not (inference.WEIGHTS / "hand_landmarker.task").is_file(), reason="models not downloaded")
+def test_real_depth_is_repeatable_and_mirrors_with_the_image():
+    image = cv2.imread(str(ROOT / "evaluation" / "still_source.jpg"))
+    model = inference.DepthEstimator()
+    d, again, mirrored = model.estimate(image), model.estimate(image), model.estimate(image[:, ::-1].copy())
+    assert d.shape == image.shape[:2]
+    assert np.isfinite(d).all()
+    assert np.array_equal(d, again)
+    assert np.corrcoef(d.ravel(), mirrored[:, ::-1].ravel())[0, 1] > 0.9  # relative depth, compared without a unit
 
 
 def test_image_source_needs_images(tmp_path):

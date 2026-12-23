@@ -124,3 +124,32 @@ The temporal step removes most of the flicker and bridges short disturbances. Th
 | Four gestures are enough to control something safely | **not shown**. One in seven photos of other gestures triggers one |
 
 The landmark model was trained by Google on data that are not public. It may have seen similar pictures. The comparison between first and final settings is not affected, because both use it.
+
+## 6. The old tests again with version 2.1
+
+These photos and clips were known by then, so this only checks that nothing broke. No limit applies. Files: `photos_heldout_2_1.json`, `sequences_heldout_2_1.json`.
+
+| | Version 2.0 | Version 2.1 |
+|---|---|---|
+| Photos, macro F1: clean, dark, covered | 0.874, 0.677, 0.687 | 0.877, 0.679, 0.693 |
+| "OK" signs taken for an open hand, of 126 | 18 | **8** |
+| Simulated clips, right frames after the temporal step: calm, disturbed | **0.845**, 0.799 | 0.817, 0.799 |
+| Changes per minute after the temporal step: calm, disturbed | **6.5**, 18.3 | 12.8, 18.5 |
+| Median delay after the temporal step | 167 ms | **133 ms** |
+
+**The simulated clips got slightly worse and the real videos much better.** In a simulated clip one photo is moved around, so the hand never changes its shape while it is followed. That is exactly the case in which the old tracker failed. The simulated clips could not show the fault.
+
+## 7. Every feature and where it is checked
+
+| Feature | Where | Check |
+|---|---|---|
+| Webcam, video file, image folder, run without a camera | `capture.py` | `test_missing_camera_and_missing_file`, `test_camera_skips_lost_frames_and_reports_a_dead_camera`, `test_image_source_needs_images`. **A real webcam was not used in the tests** |
+| Offline replay with the same result each time | `chain.py` | `test_offline_replay_is_deterministic_and_closes_everything` |
+| Time stamps, missing and disordered frames | `capture.py` | `test_time_stamps_are_checked`, `test_missing_frames_are_counted`, `test_refused_frames_do_not_reach_the_model` |
+| Hand landmarks and gesture | `inference.py`, `gestures.py` | videos and photos above |
+| Temporal step, short covering | `temporal.py` | section 0 and 2, `test_hidden_hand_is_held_for_a_short_time_only` |
+| Low confidence | `gestures.py` | `test_empty_weak_small_and_cut_off_hands_are_not_judged`, `test_unclear_shape_is_unknown` |
+| Relative depth | `inference.py` | real model: right size, no invalid number, same result twice, mirrored image gives a mirrored map (correlation above 0.9). **Not compared with measured distances** |
+| Features and matching | `features.py` | known shift, rotation up to 180°, scale 0.8 and 1.25: median error below 2 pixels. A part that moves differently is rejected, noise gives almost none. Plain surfaces give nothing to match |
+| Settings, fixed models and packages, CPU only | `config.py`, `download.py`, `requirements-lock.txt` | `test_settings_are_checked`, `test_missing_and_changed_models_are_refused` |
+| Drawing and log | `overlay.py`, `__main__.py` | `test_depth_is_reused_between_its_frames_and_drawn`, `test_command_line_reports_errors_and_writes_lines` |
