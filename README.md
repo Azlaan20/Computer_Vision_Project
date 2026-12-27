@@ -113,5 +113,3 @@ The complete evaluation is described in the protocols for [photos](docs/PROTOCOL
 [Method](docs/METHODOLOGY.md) · [Protocol](docs/PROTOCOL.md) · [Evaluation](docs/EVALUATION.md) · [Coursework 2025](docs/COURSEWORK_2025.md) · [Security](SECURITY.md)
 
 **No licence has been chosen yet,** because the coursework has two authors. Please ask before reusing the code. Photos: [HaGRID](https://github.com/hukenovs/hagrid) and its [sample by C. Mills](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p), CC BY-SA 4.0. They are not in this repository. The landmarks in `site/data.json` and the list in `evaluation/photos_manifest.json` come from them and are under the same licence. Videos: S. Porcu, A. Floris, L. Atzori, [Dataset for Dynamic Hand Gesture Recognition Systems](https://zenodo.org/records/16040322), doi:10.21227/43mn-bb52, CC BY 4.0, not in this repository.
-
-Developed with AI-assisted programming tools.
