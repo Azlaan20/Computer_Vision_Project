@@ -12,15 +12,11 @@ A small vision chain in Python: webcam or video → hand landmarks → gesture w
 
 > **Two parts.** The coursework of 2025 (body pose, relative depth, SIFT) by **Azlaan Ranjha and Adnan Sami** is described in [COURSEWORK_2025.md](docs/COURSEWORK_2025.md). The hand gesture chain in `perception/` and its evaluation were added in December 2026.
 
-## At a glance
+## Summary
 
-| | |
-|---|---|
-| **Goal** | Recognise hand gestures from a camera image and keep the output steady |
-| **My role** | 2025 coursework: with Adnan Sami, I did the design and most of the code. December 2026 extension: solo, with AI-assisted programming tools |
-| **Result** | On videos of 16 people the program had never seen, 91 % of single frames and 77 % after the temporal step were right. Very short gestures are mostly lost |
-| **What I learned** | MediaPipe, MiDaS and OpenCV, running models with ONNX Runtime, and testing on unseen people |
-| **Technology stack** | Python, MediaPipe, OpenCV, ONNX Runtime, GitHub Actions |
+On videos of 16 people the program had never seen, 91 % of single frames were right, and 77 % after the temporal step. Very short gestures are mostly lost.
+
+In the 2025 coursework with Adnan Sami I did the design and most of the code. The extension from December 2026 is my own, with AI-assisted programming tools. Along the way I learned MediaPipe, MiDaS and OpenCV, running models with ONNX Runtime, and testing on people the program does not know.
 
 ## Results
 
